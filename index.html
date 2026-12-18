@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="sk">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,19 +15,23 @@
 <title>Rozpis tréningu 2026 / 2027</title>
 
 <style>
+
+/* ZÁKLADNÝ VZHĽAD */
+
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    padding: 15px;
+    padding: 10px;
     font-family: Arial, sans-serif;
     background: #f1f5f9;
     color: #123c69;
 }
 
 .container {
+    width: 100%;
     max-width: 950px;
     margin: auto;
 }
@@ -44,6 +49,8 @@ h2 {
     text-align: center;
     margin: 20px 0;
 }
+
+/* ROZLOŽENIE TLAČIDIEL */
 
 .buttons {
     display: grid;
@@ -64,370 +71,3 @@ button {
     cursor: pointer;
     border: 1px solid #b7cddd;
 }
-
-button:active {
-    filter: brightness(0.85);
-}
-
-.year-2026 {
-    background: #1877A3;
-    color: white;
-}
-
-.year-2027 {
-    background: #2875B9;
-    color: white;
-}
-
-/* FARBY MESIACOV */
-
-.month-0  { background: #1877A3; }
-.month-1  { background: #2875B9; }
-.month-2  { background: #3763A8; }
-.month-3  { background: #367F8E; }
-.month-4  { background: #238C83; }
-.month-5  { background: #4B8C63; }
-.month-6  { background: #B58A34; }
-.month-7  { background: #C47746; }
-.month-8  { background: #A75D6A; }
-.month-9  { background: #8A65A4; }
-.month-10 { background: #6C72B4; }
-.month-11 { background: #4D7998; }
-
-.month-button {
-    color: white;
-    border: 1px solid rgba(255,255,255,0.3);
-    min-height: 90px;
-}
-
-.back {
-    display: block;
-    width: 100%;
-    max-width: 500px;
-    margin: 25px auto;
-    background: #123c69;
-    color: white;
-    padding: 16px;
-    border: 1px solid #688aa9;
-}
-
-.table-container {
-    width: 100%;
-    overflow-x: auto;
-    margin-top: 20px;
-    border: 1px solid #c1d4e5;
-    border-radius: 10px;
-}
-
-table {
-    width: 100%;
-    min-width: 650px;
-    border-collapse: collapse;
-    background: white;
-    font-size: 14px;
-}
-
-th {
-    background: #28628b;
-    color: white;
-    padding: 12px 6px;
-    border: 1px solid #c1d4e5;
-}
-
-td {
-    padding: 10px 6px;
-    text-align: center;
-    border: 1px solid #d9e2f3;
-}
-
-.training td {
-    background: #e2f0d9;
-}
-
-.total td {
-    background: #dceaf7;
-    font-weight: bold;
-}
-
-.hidden {
-    display: none;
-}
-
-@media(max-width: 500px) {
-    body {
-        padding: 10px;
-    }
-
-    h1 {
-        font-size: 21px;
-    }
-
-    .buttons {
-        gap: 8px;
-    }
-
-    button {
-        font-size: 14px;
-        padding: 17px 5px;
-    }
-
-    .month-button {
-        min-height: 75px;
-    }
-
-    table {
-        font-size: 13px;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<div class="container">
-
-<h1 id="title">Rozpis tréningu</h1>
-
-<!-- VÝBER ROKA -->
-
-<section id="yearPage">
-
-<h2>Výber roka</h2>
-
-<div class="buttons year-buttons">
-
-<button class="year-2026" onclick="openYear(2026)">
-ROK 2026
-</button>
-
-<button class="year-2027" onclick="openYear(2027)">
-ROK 2027
-</button>
-
-</div>
-</section>
-
-<!-- VÝBER MESIACA -->
-
-<section id="monthPage" class="hidden">
-
-<h2 id="yearTitle"></h2>
-
-<div id="monthButtons" class="buttons"></div>
-
-<button class="back" onclick="showYears()">
-SPÄŤ NA VÝBER ROKA
-</button>
-
-</section>
-
-<!-- ROZPIS MESIACA -->
-
-<section id="schedulePage" class="hidden">
-
-<h2 id="monthTitle"></h2>
-
-<div class="table-container">
-
-<table>
-
-<thead>
-<tr>
-<th>Dátum</th>
-<th>Deň</th>
-<th>Milan</th>
-<th>Janci</th>
-<th>Pali</th>
-<th>Počet osôb</th>
-<th>Cena ( € / h )</th>
-</tr>
-</thead>
-
-<tbody id="scheduleBody"></tbody>
-
-<tfoot>
-<tr class="total">
-<td>SPOLU</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td id="totalPeople">0</td>
-<td id="totalPrice">0,00 €</td>
-</tr>
-</tfoot>
-
-</table>
-
-</div>
-
-<button class="back" onclick="openYear(selectedYear)">
-SPÄŤ NA PREHĽAD
-</button>
-
-</section>
-
-</div>
-
-<script>
-
-const months = [
-    "Január",
-    "Február",
-    "Marec",
-    "Apríl",
-    "Máj",
-    "Jún",
-    "Júl",
-    "August",
-    "September",
-    "Október",
-    "November",
-    "December"
-];
-
-const days = [
-    "Ne",
-    "Po",
-    "Ut",
-    "St",
-    "Št",
-    "Pi",
-    "So"
-];
-
-let selectedYear = 2027;
-
-function hidePages() {
-    document.getElementById("yearPage").classList.add("hidden");
-    document.getElementById("monthPage").classList.add("hidden");
-    document.getElementById("schedulePage").classList.add("hidden");
-}
-
-function showYears() {
-    hidePages();
-
-    document.getElementById("yearPage").classList.remove("hidden");
-
-    document.getElementById("title").textContent = "Rozpis tréningu";
-
-    window.scrollTo(0, 0);
-}
-
-function openYear(year) {
-    selectedYear = year;
-
-    hidePages();
-
-    document.getElementById("monthPage").classList.remove("hidden");
-
-    document.getElementById("title").textContent =
-        "Rozpis tréningu | " + year;
-
-    document.getElementById("yearTitle").textContent = "Vyber mesiac";
-
-    const container = document.getElementById("monthButtons");
-
-    container.innerHTML = "";
-
-    if (year === 2026) {
-        createMonthButton(container, "December 2026", 11, 2026);
-    } else {
-        months.forEach((month, index) => {
-            createMonthButton(container, month, index, 2027);
-        });
-    }
-
-    window.scrollTo(0, 0);
-}
-
-function createMonthButton(container, name, monthIndex, year) {
-    const button = document.createElement("button");
-
-    button.type = "button";
-    button.textContent = name.toUpperCase();
-    button.className = "month-button month-" + monthIndex;
-
-    button.onclick = function() {
-        openMonth(monthIndex, year);
-    };
-
-    container.appendChild(button);
-}
-
-function openMonth(monthIndex, year) {
-    selectedYear = year;
-
-    hidePages();
-
-    document.getElementById("schedulePage").classList.remove("hidden");
-
-    const monthName = months[monthIndex];
-
-    document.getElementById("title").textContent =
-        "Rozpis tréningu | " + year;
-
-    document.getElementById("monthTitle").textContent =
-        monthName + " " + year;
-
-    const tbody = document.getElementById("scheduleBody");
-
-    tbody.innerHTML = "";
-
-    const numberOfDays = new Date(year, monthIndex + 1, 0).getDate();
-
-    let totalPeople = 0;
-    let totalPrice = 0;
-
-    for (let day = 1; day <= numberOfDays; day++) {
-        const date = new Date(year, monthIndex, day);
-
-        const dayIndex = date.getDay();
-        const dayName = days[dayIndex];
-
-        const formattedDate =
-            String(day).padStart(2, "0") + "." +
-            String(monthIndex + 1).padStart(2, "0") + "." +
-            year;
-
-        const row = document.createElement("tr");
-
-        if (dayIndex === 1 || dayIndex === 3) {
-            row.classList.add("training");
-        }
-
-        const values = [
-            formattedDate,
-            dayName,
-            "",
-            "",
-            "",
-            "",
-            ""
-        ];
-
-        values.forEach(value => {
-            const cell = document.createElement("td");
-            cell.textContent = value;
-            row.appendChild(cell);
-        });
-
-        tbody.appendChild(row);
-    }
-
-    document.getElementById("totalPeople").textContent = totalPeople;
-
-    document.getElementById("totalPrice").textContent =
-        totalPrice.toFixed(2).replace(".", ",") + " €";
-
-    window.scrollTo(0, 0);
-}
-
-window.addEventListener("DOMContentLoaded", function() {
-    showYears();
-});
-
-</script>
-
-</body>
-</html>
