@@ -341,6 +341,29 @@ thead th {
 #authStatus {
     display: none !important;
 }
+    /* TRANSPARENTNY PANEL PRIHLASENEHO POUZIVATELA */
+
+.auth-box:has(#loggedIn:not(.hidden)) {
+    background: transparent !important;
+    border: none;
+    box-shadow: none;
+    padding: 5px 0;
+}
+
+#loggedIn {
+    background: transparent;
+}
+
+#userEmail {
+    color: #123c69;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#loggedIn button {
+    background: #123c69;
+    color: white;
+}
 </style>
 </head>
 
