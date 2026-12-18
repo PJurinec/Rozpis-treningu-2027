@@ -24,11 +24,19 @@ body {
     min-height: 100dvh;
 
     background-color: #dceef9;
-    background-image: url("./fyzio-pozadie.png");
-    background-position: center top;
-    background-repeat: no-repeat;
-    background-size: 100% auto;
-    background-attachment: scroll;
+
+    background-image:
+        url("./fyzio-pozadie.png"),
+        linear-gradient(
+            to bottom,
+            #dceef9 0%,
+            #c5e3f5 50%,
+            #a9d4ef 100%
+        );
+
+    background-position: center top, center;
+    background-repeat: no-repeat, no-repeat;
+    background-size: 100% auto, cover;
 
     color: #123c69;
 }
