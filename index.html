@@ -478,6 +478,8 @@ const days = ["Ne","Po","Ut","St","Št","Pi","So"];
 let selectedYear = 2027;
 let selectedMonth = 0;
 let canEdit = false;
+    let userRole = null;
+let userName = null;
 let currentRows = [];
 let monthLoadId = 0;
 
@@ -914,24 +916,56 @@ async function logout() {
 }
 
 async function refreshAuth() {
-    const {data:{user}} = await db.auth.getUser();
-    canEdit = false;
-    if (user) {
-        const {data,error} = await db.from("opravneni")
-            .select("user_id").eq("user_id",user.id).maybeSingle();
-        canEdit = !error && !!data;
-    }
-    document.getElementById("loggedOut").classList.toggle("hidden",!!user);
-    document.getElementById("loggedIn").classList.toggle("hidden",!user);
-    document.getElementById("userEmail").textContent = user ? user.email : "";
-    document.getElementById("authStatus").textContent =
-        user ? (canEdit ? "Prihlásený: úpravy povolené." :
-        "Prihlásený: iba prezeranie.") : "Bez prihlásenia: iba prezeranie.";
+    const { data: { user } } = await db.auth.getUser();
 
-    document.querySelectorAll("#scheduleBody input").forEach(input =>
-        input.readOnly = !canEdit
-    );
-    document.getElementById("saveButton").classList.toggle("hidden",!canEdit);
+    canEdit = false;
+    userRole = null;
+    userName = null;
+
+    if (user) {
+        const { data, error } = await db
+            .from("opravneni")
+            .select("user_id,rola,meno")
+            .eq("user_id", user.id)
+            .maybeSingle();
+
+        if (!error && data) {
+            userRole = data.rola;
+            userName = data.meno;
+            canEdit = userRole === "admin" || userRole === "user";
+        }
+    }
+
+    document.getElementById("loggedOut")
+        .classList.toggle("hidden", !!user);
+
+    document.getElementById("loggedIn")
+        .classList.toggle("hidden", !user);
+
+    document.getElementById("userEmail").textContent =
+        user ? user.email : "";
+
+    document.getElementById("authStatus").textContent =
+        user
+            ? (userRole === "admin"
+                ? "Prihlásený ako administrátor."
+                : userRole === "user"
+                    ? "Prihlásený ako používateľ."
+                    : "Nemáš oprávnenie na úpravy.")
+            : "Bez prihlásenia: iba prezeranie.";
+
+    document.querySelectorAll("#scheduleBody input").forEach(input => {
+        if (userRole === "admin") {
+            input.readOnly = false;
+        } else if (userRole === "user") {
+            input.readOnly = input.dataset.field !== userName;
+        } else {
+            input.readOnly = true;
+        }
+    });
+
+    document.getElementById("saveButton")
+        .classList.toggle("hidden", !canEdit);
 }
 
 async function saveMonth() {
