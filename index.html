@@ -310,6 +310,34 @@ thead th {
 <section id="monthPage" class="hidden">
     <h2>Vyber mesiac</h2>
     <div id="monthButtons" class="buttons"></div>
+<div id="monthlyOverview" class="auth-box">
+    <h2>📊 Mesačný prehľad platieb</h2>
+
+    <label for="paymentMonth">Vyber mesiac:</label>
+
+    <select id="paymentMonth" onchange="loadPaymentOverview()"
+        style="width:100%;padding:12px;font-size:16px;
+        border-radius:8px;margin:10px 0;">
+
+        <option value="0">Január</option>
+        <option value="1">Február</option>
+        <option value="2">Marec</option>
+        <option value="3">Apríl</option>
+        <option value="4">Máj</option>
+        <option value="5">Jún</option>
+        <option value="6">Júl</option>
+        <option value="7">August</option>
+        <option value="8">September</option>
+        <option value="9">Október</option>
+        <option value="10">November</option>
+        <option value="11">December</option>
+    </select>
+
+    <div id="paymentOverview">
+        Vyber mesiac pre zobrazenie platieb.
+    </div>
+</div>
+</div>
     <button class="back" onclick="showYears()">SPÄŤ NA VÝBER ROKA</button>
 </section>
 
@@ -397,6 +425,21 @@ function openYear(year) {
         b.onclick = () => openMonth(i,year);
         box.appendChild(b);
     });
+        const paymentSelect = document.getElementById("paymentMonth");
+
+    if (paymentSelect) {
+        Array.from(paymentSelect.options).forEach(option => {
+            option.hidden = year === 2026 && option.value !== "11";
+        });
+
+        paymentSelect.value = year === 2026
+            ? "11"
+            : String(new Date().getFullYear() === year
+                ? new Date().getMonth()
+                : 0);
+
+        loadPaymentOverview();
+    }
     window.scrollTo(0,0);
 }
 
@@ -545,7 +588,114 @@ async function openMonth(month,year) {
     updateTotals();
     window.scrollTo(0,0);
 }
+let paymentLoadId = 0;
 
+async function loadPaymentOverview() {
+    const box = document.getElementById("paymentOverview");
+    const monthSelect = document.getElementById("paymentMonth");
+    if (!box || !monthSelect) return;
+
+    const loadId = ++paymentLoadId;
+    const year = selectedYear;
+    const month = Number(monthSelect.value);
+
+    if (year === 2026 && month !== 11) {
+        box.textContent = "Pre rok 2026 je dostupný iba december.";
+        return;
+    }
+
+    box.textContent = "Načítavam mesačný prehľad...";
+
+    const first = formatDate(year, month, 1);
+    const last = formatDate(
+        year, month, new Date(year, month + 1, 0).getDate()
+    );
+
+    const { data, error } = await db.from("treningy")
+        .select("*")
+        .gte("datum", first)
+        .lte("datum", last);
+
+    if (loadId !== paymentLoadId) return;
+
+    if (error) {
+        box.textContent = "Chyba načítania: " + error.message;
+        return;
+    }
+
+    const people = [
+        { field: "milan", name: "Milan", count: 0, sum: 0 },
+        { field: "janci", name: "Janci", count: 0, sum: 0 },
+        { field: "pali", name: "Pali", count: 0, sum: 0 }
+    ];
+
+    (data || []).forEach(record => {
+        const present = people.filter(person =>
+            record[person.field] !== null &&
+            String(record[person.field] ?? "").trim() !== ""
+        );
+
+        const count = present.length;
+        const price = count === 1 ? 25 :
+                      count === 2 ? 20 :
+                      count === 3 ? 15 : 0;
+
+        present.forEach(person => {
+            person.count++;
+            person.sum += price;
+        });
+    });
+
+    const euro = value =>
+        value.toFixed(2).replace(".", ",") + " €";
+
+    const table = document.createElement("table");
+    table.style.width = "100%";
+
+    const head = document.createElement("thead");
+    const headerRow = document.createElement("tr");
+
+    ["Meno", "Tréningy", "Na úhradu"].forEach(text => {
+        const th = document.createElement("th");
+        th.textContent = text;
+        headerRow.appendChild(th);
+    });
+
+    head.appendChild(headerRow);
+    table.appendChild(head);
+
+    const body = document.createElement("tbody");
+
+    people.forEach(person => {
+        const row = document.createElement("tr");
+
+        [person.name, String(person.count), euro(person.sum)].forEach(text => {
+            const td = document.createElement("td");
+            td.textContent = text;
+            row.appendChild(td);
+        });
+
+        body.appendChild(row);
+    });
+
+    const totalRow = document.createElement("tr");
+    totalRow.className = "total";
+
+    [
+        "SPOLU",
+        String(people.reduce((sum, person) => sum + person.count, 0)),
+        euro(people.reduce((sum, person) => sum + person.sum, 0))
+    ].forEach(text => {
+        const td = document.createElement("td");
+        td.textContent = text;
+        totalRow.appendChild(td);
+    });
+
+    body.appendChild(totalRow);
+    table.appendChild(body);
+
+    box.replaceChildren(table);
+}
 async function login() {
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
