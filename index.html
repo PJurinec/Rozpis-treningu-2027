@@ -794,7 +794,7 @@ async function loadPaymentOverview() {
     button.style.padding = "8px 4px";
     button.style.fontSize = "11px";
 
-    button.disabled = !canEdit;
+    button.disabled = userRole !== "admin";
 
     button.onclick = () =>
         togglePayment(person.field, paid, year, month);
