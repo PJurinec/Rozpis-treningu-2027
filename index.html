@@ -364,6 +364,23 @@ thead th {
     background: #123c69;
     color: white;
 }
+    /* INFORMACIA O OPRAVNENIACH */
+
+.role-info {
+    background: rgba(35, 140, 131, 0.12);
+    border: 1px solid #238C83;
+    color: #123c69;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.role-info.hidden {
+    display: none;
+}
 </style>
 </head>
 
@@ -429,6 +446,7 @@ thead th {
 
 <section id="schedulePage" class="hidden">
     <h2 id="monthTitle"></h2>
+    <div id="roleInfo" class="role-info hidden"></div>
     <div id="dataStatus" class="status" role="status"></div>
     <div class="table-container">
         <table>
@@ -969,6 +987,22 @@ async function refreshAuth() {
 
     document.getElementById("saveButton")
         .classList.toggle("hidden", !canEdit);
+    const roleInfo = document.getElementById("roleInfo");
+
+if (roleInfo) {
+    if (userRole === "admin") {
+        roleInfo.textContent =
+            "👑 Administrátor: môžeš upravovať všetky tréningy.";
+        roleInfo.classList.remove("hidden");
+    } else if (userRole === "user") {
+        roleInfo.textContent =
+            "✏️ Môžeš zapisovať iba svoje tréningy.";
+        roleInfo.classList.remove("hidden");
+    } else {
+        roleInfo.classList.add("hidden");
+    }
+}
+
 }
 
 async function saveMonth() {
