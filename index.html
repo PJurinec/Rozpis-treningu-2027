@@ -401,6 +401,10 @@ function updateTotals() {
     let totalPeople = 0;
     let totalPrice = 0;
 
+    let totalMilan = 0;
+    let totalJanci = 0;
+    let totalPali = 0;
+
     document.querySelectorAll("#scheduleBody tr").forEach(row => {
 
         const milan = row.querySelector('[data-field="milan"]');
@@ -412,11 +416,14 @@ function updateTotals() {
 
         if (!milan || !janci || !pali) return;
 
-        let count = 0;
+        const hasMilan = milan.value.trim() !== "";
+        const hasJanci = janci.value.trim() !== "";
+        const hasPali = pali.value.trim() !== "";
 
-        if (milan.value.trim() !== "") count++;
-        if (janci.value.trim() !== "") count++;
-        if (pali.value.trim() !== "") count++;
+        const count =
+            Number(hasMilan) +
+            Number(hasJanci) +
+            Number(hasPali);
 
         let price = 0;
 
@@ -429,12 +436,21 @@ function updateTotals() {
 
         totalPeople += count;
         totalPrice += price;
+
+        if (hasMilan) totalMilan += price;
+        if (hasJanci) totalJanci += price;
+        if (hasPali) totalPali += price;
     });
 
-    document.getElementById("totalPeople").textContent = totalPeople;
+    const euro = value =>
+        value.toFixed(2).replace(".", ",") + " €";
 
-    document.getElementById("totalPrice").textContent =
-        totalPrice.toFixed(2).replace(".", ",") + " €";
+    document.getElementById("totalPeople").textContent = totalPeople;
+    document.getElementById("totalPrice").textContent = euro(totalPrice);
+
+    document.getElementById("totalMilan").textContent = euro(totalMilan);
+    document.getElementById("totalJanci").textContent = euro(totalJanci);
+    document.getElementById("totalPali").textContent = euro(totalPali);
 }
 
 function makeInput(field,value) {
