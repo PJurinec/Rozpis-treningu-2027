@@ -439,6 +439,43 @@ bod* {
     background-si*e: 100% auto !important;
     backg*ound-attachment: scroll !important*
 }
+    /* PLYNULY PRECHOD FYZIO OBRAZKA DO POZADIA */
+
+body {
+    position: relative;
+    background-image: linear-gradient(
+        to bottom,
+        #e8f5fd,
+        #dceef9,
+        #c5e3f5
+    ) !important;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image: url("./fyzio-pozadie.png");
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    background-size: 100% auto;
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 35%,
+        black 100%
+    );
+
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 35%,
+        black 100%
+    );
+}
   </style>
 </head>
 
