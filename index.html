@@ -327,16 +327,43 @@ function formatDate(y,m,d) {
 }
 
 function updateTotals() {
-    let people = 0, price = 0;
+    let totalPeople = 0;
+    let totalPrice = 0;
+
     document.querySelectorAll("#scheduleBody tr").forEach(row => {
-        const p = row.querySelector('[data-field="pocet_osob"]');
-        const c = row.querySelector('[data-field="cena"]');
-        if (p && p.value !== "") people += Number(p.value) || 0;
-        if (c && c.value !== "") price += Number(c.value) || 0;
+
+        const milan = row.querySelector('[data-field="milan"]');
+        const janci = row.querySelector('[data-field="janci"]');
+        const pali = row.querySelector('[data-field="pali"]');
+
+        const peopleInput = row.querySelector('[data-field="pocet_osob"]');
+        const priceInput = row.querySelector('[data-field="cena"]');
+
+        if (!milan || !janci || !pali) return;
+
+        let count = 0;
+
+        if (milan.value.trim() !== "") count++;
+        if (janci.value.trim() !== "") count++;
+        if (pali.value.trim() !== "") count++;
+
+        let price = 0;
+
+        if (count === 1) price = 25;
+        if (count === 2) price = 20;
+        if (count === 3) price = 15;
+
+        peopleInput.value = count;
+        priceInput.value = price;
+
+        totalPeople += count;
+        totalPrice += price;
     });
-    document.getElementById("totalPeople").textContent = people;
+
+    document.getElementById("totalPeople").textContent = totalPeople;
+
     document.getElementById("totalPrice").textContent =
-        price.toFixed(2).replace(".",",") + " €";
+        totalPrice.toFixed(2).replace(".", ",") + " €";
 }
 
 function makeInput(field,value) {
@@ -356,7 +383,9 @@ function makeInput(field,value) {
     } else {
         input.type = "text";
     }
+    if (["milan", "janci", "pali"].includes(field)) {
     input.addEventListener("input", updateTotals);
+}
     return input;
 }
 
