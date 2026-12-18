@@ -1,94 +1,59 @@
 <!DOCTYPE html>
 <html lang="sk">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#123c69">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Tréning 2027">
-
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-
 <title>Rozpis tréningu 2026 / 2027</title>
 
 <style>
-
-/* ZÁKLADNÝ VZHĽAD */
-
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
-    padding: 10px;
+    padding: 8px;
     font-family: Arial, sans-serif;
     background: #f1f5f9;
     color: #123c69;
 }
 
-.container {
-    width: 100%;
-    max-width: 950px;
-    margin: auto;
-}
+.container { max-width: 950px; margin: auto; }
 
 h1 {
     background: #123c69;
     color: white;
     text-align: center;
-    padding: 22px 10px;
+    padding: 20px 8px;
     border-radius: 12px;
-    font-size: 25px;
+    font-size: 23px;
 }
 
-h2 {
-    text-align: center;
-    margin: 20px 0;
-}
-
-/* ROZLOŽENIE TLAČIDIEL */
+h2 { text-align: center; }
 
 .buttons {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-top: 25px;
+    gap: 10px;
+    margin-top: 20px;
 }
 
-.year-buttons {
-    grid-template-columns: repeat(2, 1fr);
-}
+.year-buttons { grid-template-columns: repeat(2, 1fr); }
 
 button {
-    padding: 20px 8px;
-    border-radius: 12px;
-    font-size: 16px;
+    padding: 16px 5px;
+    border-radius: 10px;
+    border: 1px solid #b7cddd;
+    font-size: 14px;
     font-weight: bold;
     cursor: pointer;
-    border: 1px solid #b7cddd;
 }
 
-button:active {
-    filter: brightness(0.85);
-}
-
-/* FARBY ROKOV */
-
-.year-2026 {
-    background: #1877A3;
-    color: white;
-}
-
-.year-2027 {
-    background: #2875B9;
-    color: white;
-}
-
-/* FARBY MESIACOV PODĽA EXCELU */
+.year-2026 { background: #1877A3; color: white; }
+.year-2027 { background: #2875B9; color: white; }
 
 .month-0  { background: #1877A3; }
 .month-1  { background: #2875B9; }
@@ -105,411 +70,404 @@ button:active {
 
 .month-button {
     color: white;
-    border: 1px solid rgba(255,255,255,0.3);
-    min-height: 90px;
+    min-height: 75px;
 }
 
-/* TLAČIDLÁ SPÄŤ */
-
-.back {
+.back, .save {
     display: block;
     width: 100%;
     max-width: 500px;
-    margin: 25px auto;
+    margin: 20px auto;
     background: #123c69;
     color: white;
-    padding: 16px;
-    border: 1px solid #688aa9;
 }
 
-/* TABUĽKA */
+.save { background: #238C83; }
+
+.hidden { display: none; }
+
+.auth-box {
+    background: white;
+    padding: 12px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 5px 0;
+    font-size: 16px;
+}
+
+.auth-box button { margin: 5px 5px 5px 0; }
 
 .table-container {
     width: 100%;
     overflow-x: hidden;
-    margin-top: 20px;
     border: 1px solid #c1d4e5;
     border-radius: 10px;
 }
 
 table {
     width: 100%;
-    min-width: 0;
     table-layout: fixed;
     border-collapse: collapse;
     background: white;
-    font-size: 12px;
+}
+
+th, td {
+    border: 1px solid #d9e2f3;
+    text-align: center;
+    padding: 6px 1px;
+    font-size: 10px;
+    overflow-wrap: anywhere;
 }
 
 th {
     background: #28628b;
     color: white;
+    font-size: 9px;
 }
 
-th, td {
-    padding: 8px 2px;
+th:nth-child(1), td:nth-child(1) { width: 21%; }
+th:nth-child(2), td:nth-child(2) { width: 9%; }
+th:nth-child(3), td:nth-child(3),
+th:nth-child(4), td:nth-child(4),
+th:nth-child(5), td:nth-child(5) { width: 11%; }
+th:nth-child(6), td:nth-child(6) { width: 17%; }
+th:nth-child(7), td:nth-child(7) { width: 20%; }
+
+.training td { background: #e2f0d9; }
+.total td { background: #dceaf7; font-weight: bold; }
+
+td input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    background: transparent;
     text-align: center;
-    border: 1px solid #d9e2f3;
+    font-size: 11px;
+    padding: 5px 0;
+    color: #123c69;
+}
+
+td input:focus {
+    outline: 2px solid #238C83;
+    background: white;
+}
+
+.status {
+    text-align: center;
+    font-size: 13px;
+    margin: 10px 0;
     overflow-wrap: anywhere;
-    font-size: 12px;
 }
-
-/* ŠÍRKY STĹPCOV */
-
-th:nth-child(1),
-td:nth-child(1) {
-    width: 21%;
-}
-
-th:nth-child(2),
-td:nth-child(2) {
-    width: 9%;
-}
-
-th:nth-child(3),
-td:nth-child(3),
-th:nth-child(4),
-td:nth-child(4),
-th:nth-child(5),
-td:nth-child(5) {
-    width: 11%;
-}
-
-th:nth-child(6),
-td:nth-child(6) {
-    width: 17%;
-}
-
-th:nth-child(7),
-td:nth-child(7) {
-    width: 20%;
-}
-
-/* TRÉNINGOVÉ DNI */
-
-.training td {
-    background: #e2f0d9;
-}
-
-/* SÚČTY */
-
-.total td {
-    background: #dceaf7;
-    font-weight: bold;
-}
-
-/* SKRYTÉ OBRAZOVKY */
-
-.hidden {
-    display: none;
-}
-
-/* MOBILNÉ ZOBRAZENIE */
 
 @media(max-width: 500px) {
-
-    body {
-        padding: 5px;
-    }
-
-    h1 {
-        font-size: 21px;
-        padding: 18px 8px;
-    }
-
-    .buttons {
-        gap: 8px;
-    }
-
-    button {
-        font-size: 14px;
-        padding: 17px 5px;
-    }
-
-    .month-button {
-        min-height: 75px;
-    }
-
-    .table-container {
-        margin-top: 10px;
-    }
-
-    th, td {
-        font-size: 10px;
-        padding: 7px 1px;
-    }
-
-    th {
-        font-size: 9px;
-        line-height: 1.3;
-    }
+    body { padding: 5px; }
+    h1 { font-size: 20px; }
+    th, td { padding: 5px 1px; }
+    td input { font-size: 10px; }
 }
-
 </style>
 </head>
 
 <body>
-
 <div class="container">
-
 <h1 id="title">Rozpis tréningu</h1>
 
-<!-- VÝBER ROKA -->
+<div class="auth-box">
+    <div id="loggedOut">
+        <strong>Prihlásenie na úpravy</strong>
+        <input id="email" type="email" placeholder="E-mail" autocomplete="username">
+        <input id="password" type="password" placeholder="Heslo" autocomplete="current-password">
+        <button onclick="login()">Prihlásiť sa</button>
+    </div>
+    <div id="loggedIn" class="hidden">
+        <span id="userEmail"></span>
+        <button onclick="logout()">Odhlásiť sa</button>
+    </div>
+    <div id="authStatus" class="status" role="status"></div>
+</div>
 
 <section id="yearPage">
-
-<h2>Výber roka</h2>
-
-<div class="buttons year-buttons">
-
-<button class="year-2026" onclick="openYear(2026)">
-ROK 2026
-</button>
-
-<button class="year-2027" onclick="openYear(2027)">
-ROK 2027
-</button>
-
-</div>
+    <h2>Výber roka</h2>
+    <div class="buttons year-buttons">
+        <button class="year-2026" onclick="openYear(2026)">ROK 2026</button>
+        <button class="year-2027" onclick="openYear(2027)">ROK 2027</button>
+    </div>
 </section>
-
-<!-- VÝBER MESIACA -->
 
 <section id="monthPage" class="hidden">
-
-<h2 id="yearTitle"></h2>
-
-<div id="monthButtons" class="buttons"></div>
-
-<button class="back" onclick="showYears()">
-SPÄŤ NA VÝBER ROKA
-</button>
-
+    <h2>Vyber mesiac</h2>
+    <div id="monthButtons" class="buttons"></div>
+    <button class="back" onclick="showYears()">SPÄŤ NA VÝBER ROKA</button>
 </section>
-
-<!-- ROZPIS MESIACA -->
 
 <section id="schedulePage" class="hidden">
-
-<h2 id="monthTitle"></h2>
-
-<div class="table-container">
-
-<table>
-
-<thead>
-<tr>
-<th>Dátum</th>
-<th>Deň</th>
-<th>Milan</th>
-<th>Janci</th>
-<th>Pali</th>
-<th>Počet osôb</th>
-<th>Cena ( € / h )</th>
-</tr>
-</thead>
-
-<tbody id="scheduleBody"></tbody>
-
-<tfoot>
-<tr class="total">
-<td>SPOLU</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td id="totalPeople">0</td>
-<td id="totalPrice">0,00 €</td>
-</tr>
-</tfoot>
-
-</table>
-
-</div>
-
-<button class="back" onclick="openYear(selectedYear)">
-SPÄŤ NA PREHĽAD
-</button>
-
+    <h2 id="monthTitle"></h2>
+    <div id="dataStatus" class="status" role="status"></div>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Dátum</th>
+                    <th>Deň</th>
+                    <th>Milan</th>
+                    <th>Janci</th>
+                    <th>Pali</th>
+                    <th>Počet osôb</th>
+                    <th>Cena (€ / h)</th>
+                </tr>
+            </thead>
+            <tbody id="scheduleBody"></tbody>
+            <tfoot>
+                <tr class="total">
+                    <td>SPOLU</td>
+                    <td></td><td></td><td></td><td></td>
+                    <td id="totalPeople">0</td>
+                    <td id="totalPrice">0,00 €</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+    <button id="saveButton" class="save hidden" onclick="saveMonth()">ULOŽIŤ ZMENY</button>
+    <button class="back" onclick="openYear(selectedYear)">SPÄŤ NA PREHĽAD</button>
 </section>
-
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL = "https://crwuxxmtxmroikdpnocn.supabase.co";
+const SUPABASE_KEY = "sb_publishable_tU-4SoBN4eZPkz1lOZTPVw_cJ8NLxJm";
 
-/* MESIACE */
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const months = [
-    "Január",
-    "Február",
-    "Marec",
-    "Apríl",
-    "Máj",
-    "Jún",
-    "Júl",
-    "August",
-    "September",
-    "Október",
-    "November",
-    "December"
+    "Január","Február","Marec","Apríl","Máj","Jún",
+    "Júl","August","September","Október","November","December"
 ];
-
-/* DNI */
-
-const days = [
-    "Ne",
-    "Po",
-    "Ut",
-    "St",
-    "Št",
-    "Pi",
-    "So"
-];
+const days = ["Ne","Po","Ut","St","Št","Pi","So"];
 
 let selectedYear = 2027;
-
-/* SKRYTIE OBRAZOVIEK */
+let selectedMonth = 0;
+let canEdit = false;
+let currentRows = [];
+let monthLoadId = 0;
 
 function hidePages() {
-    document.getElementById("yearPage").classList.add("hidden");
-    document.getElementById("monthPage").classList.add("hidden");
-    document.getElementById("schedulePage").classList.add("hidden");
+    ["yearPage","monthPage","schedulePage"].forEach(id =>
+        document.getElementById(id).classList.add("hidden")
+    );
 }
-
-/* VÝBER ROKA */
 
 function showYears() {
+    monthLoadId++;
     hidePages();
-
     document.getElementById("yearPage").classList.remove("hidden");
-
     document.getElementById("title").textContent = "Rozpis tréningu";
-
-    window.scrollTo(0, 0);
+    window.scrollTo(0,0);
 }
-
-/* OTVORENIE ROKA */
 
 function openYear(year) {
+    monthLoadId++;
     selectedYear = year;
-
     hidePages();
-
     document.getElementById("monthPage").classList.remove("hidden");
+    document.getElementById("title").textContent = "Rozpis tréningu | " + year;
+    const box = document.getElementById("monthButtons");
+    box.innerHTML = "";
+    const indices = year === 2026 ? [11] : months.map((_,i) => i);
+    indices.forEach(i => {
+        const b = document.createElement("button");
+        b.textContent = months[i].toUpperCase();
+        b.className = "month-button month-" + i;
+        b.onclick = () => openMonth(i,year);
+        box.appendChild(b);
+    });
+    window.scrollTo(0,0);
+}
 
-    document.getElementById("title").textContent =
-        "Rozpis tréningu | " + year;
+function formatDate(y,m,d) {
+    return y + "-" + String(m+1).padStart(2,"0") + "-" +
+        String(d).padStart(2,"0");
+}
 
-    document.getElementById("yearTitle").textContent = "Vyber mesiac";
+function updateTotals() {
+    let people = 0, price = 0;
+    document.querySelectorAll("#scheduleBody tr").forEach(row => {
+        const p = row.querySelector('[data-field="pocet_osob"]');
+        const c = row.querySelector('[data-field="cena"]');
+        if (p && p.value !== "") people += Number(p.value) || 0;
+        if (c && c.value !== "") price += Number(c.value) || 0;
+    });
+    document.getElementById("totalPeople").textContent = people;
+    document.getElementById("totalPrice").textContent =
+        price.toFixed(2).replace(".",",") + " €";
+}
 
-    const container = document.getElementById("monthButtons");
-
-    container.innerHTML = "";
-
-    if (year === 2026) {
-        createMonthButton(container, "December 2026", 11, 2026);
+function makeInput(field,value) {
+    const input = document.createElement("input");
+    input.dataset.field = field;
+    input.value = value ?? "";
+    input.readOnly = !canEdit;
+    input.setAttribute("aria-label", field);
+    if (field === "pocet_osob") {
+        input.type = "number";
+        input.min = "0";
+        input.step = "1";
+    } else if (field === "cena") {
+        input.type = "number";
+        input.min = "0";
+        input.step = "0.01";
     } else {
-        months.forEach((month, index) => {
-            createMonthButton(container, month, index, 2027);
-        });
+        input.type = "text";
+    }
+    input.addEventListener("input", updateTotals);
+    return input;
+}
+
+async function openMonth(month,year) {
+    selectedMonth = month;
+    selectedYear = year;
+    const loadId = ++monthLoadId;
+    hidePages();
+    document.getElementById("schedulePage").classList.remove("hidden");
+    document.getElementById("monthTitle").textContent =
+        months[month] + " " + year;
+    document.getElementById("dataStatus").textContent = "Načítavam údaje...";
+    document.getElementById("scheduleBody").innerHTML = "";
+    document.getElementById("saveButton").classList.add("hidden");
+
+    const first = formatDate(year,month,1);
+    const last = formatDate(year,month,new Date(year,month+1,0).getDate());
+    const {data,error} = await db.from("treningy")
+        .select("*").gte("datum",first).lte("datum",last);
+
+    if (loadId !== monthLoadId) return;
+    if (error) {
+        document.getElementById("dataStatus").textContent =
+            "Chyba načítania: " + error.message;
+        return;
     }
 
-    window.scrollTo(0, 0);
-}
+    const records = new Map((data || []).map(r => [r.datum,r]));
+    currentRows = [];
+    const body = document.getElementById("scheduleBody");
+    const count = new Date(year,month+1,0).getDate();
 
-/* FAREBNÉ TLAČIDLÁ MESIACOV */
-
-function createMonthButton(container, name, monthIndex, year) {
-    const button = document.createElement("button");
-
-    button.type = "button";
-    button.textContent = name.toUpperCase();
-    button.className = "month-button month-" + monthIndex;
-
-    button.onclick = function() {
-        openMonth(monthIndex, year);
-    };
-
-    container.appendChild(button);
-}
-
-/* OTVORENIE MESIACA */
-
-function openMonth(monthIndex, year) {
-    selectedYear = year;
-
-    hidePages();
-
-    document.getElementById("schedulePage").classList.remove("hidden");
-
-    const monthName = months[monthIndex];
-
-    document.getElementById("title").textContent =
-        "Rozpis tréningu | " + year;
-
-    document.getElementById("monthTitle").textContent =
-        monthName + " " + year;
-
-    const tbody = document.getElementById("scheduleBody");
-
-    tbody.innerHTML = "";
-
-    const numberOfDays = new Date(year, monthIndex + 1, 0).getDate();
-
-    let totalPeople = 0;
-    let totalPrice = 0;
-
-    for (let day = 1; day <= numberOfDays; day++) {
-        const date = new Date(year, monthIndex, day);
-
-        const dayIndex = date.getDay();
-        const dayName = days[dayIndex];
-
-        const formattedDate =
-            String(day).padStart(2, "0") + "." +
-            String(monthIndex + 1).padStart(2, "0") + "." +
-            year;
-
+    for (let day=1; day<=count; day++) {
+        const date = formatDate(year,month,day);
+        const record = records.get(date) || {};
+        const dow = new Date(year,month,day).getDay();
         const row = document.createElement("tr");
+        row.dataset.date = date;
+        if (dow === 1 || dow === 3) row.className = "training";
 
-        if (dayIndex === 1 || dayIndex === 3) {
-            row.classList.add("training");
-        }
+        const dateCell = document.createElement("td");
+        dateCell.textContent =
+            String(day).padStart(2,"0") + "." +
+            String(month+1).padStart(2,"0") + "." + year;
+        row.appendChild(dateCell);
 
-        const values = [
-            formattedDate,
-            dayName,
-            "",
-            "",
-            "",
-            "",
-            ""
-        ];
+        const dayCell = document.createElement("td");
+        dayCell.textContent = days[dow];
+        row.appendChild(dayCell);
 
-        values.forEach(value => {
+        ["milan","janci","pali","pocet_osob","cena"].forEach(field => {
             const cell = document.createElement("td");
-            cell.textContent = value;
+            cell.appendChild(makeInput(field,record[field]));
             row.appendChild(cell);
         });
-
-        tbody.appendChild(row);
+        body.appendChild(row);
+        currentRows.push(row);
     }
-
-    document.getElementById("totalPeople").textContent = totalPeople;
-
-    document.getElementById("totalPrice").textContent =
-        totalPrice.toFixed(2).replace(".", ",") + " €";
-
-    window.scrollTo(0, 0);
+    document.getElementById("dataStatus").textContent =
+        canEdit ? "Môžeš upravovať údaje." : "Režim prezerania.";
+    document.getElementById("saveButton").classList.toggle("hidden",!canEdit);
+    updateTotals();
+    window.scrollTo(0,0);
 }
 
-/* PRI OTVORENÍ VŽDY VÝBER ROKA */
+async function login() {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    document.getElementById("authStatus").textContent = "Prihlasujem...";
+    const {error} = await db.auth.signInWithPassword({email,password});
+    document.getElementById("password").value = "";
+    if (error) document.getElementById("authStatus").textContent =
+        "Prihlásenie zlyhalo: " + error.message;
+}
 
-window.addEventListener("DOMContentLoaded", function() {
-    showYears();
+async function logout() {
+    const {error} = await db.auth.signOut();
+    if (error) document.getElementById("authStatus").textContent = error.message;
+}
+
+async function refreshAuth() {
+    const {data:{user}} = await db.auth.getUser();
+    canEdit = false;
+    if (user) {
+        const {data,error} = await db.from("opravneni")
+            .select("user_id").eq("user_id",user.id).maybeSingle();
+        canEdit = !error && !!data;
+    }
+    document.getElementById("loggedOut").classList.toggle("hidden",!!user);
+    document.getElementById("loggedIn").classList.toggle("hidden",!user);
+    document.getElementById("userEmail").textContent = user ? user.email : "";
+    document.getElementById("authStatus").textContent =
+        user ? (canEdit ? "Prihlásený: úpravy povolené." :
+        "Prihlásený: iba prezeranie.") : "Bez prihlásenia: iba prezeranie.";
+
+    document.querySelectorAll("#scheduleBody input").forEach(input =>
+        input.readOnly = !canEdit
+    );
+    document.getElementById("saveButton").classList.toggle("hidden",!canEdit);
+}
+
+async function saveMonth() {
+    if (!canEdit) return;
+    const button = document.getElementById("saveButton");
+    button.disabled = true;
+    const status = document.getElementById("dataStatus");
+    status.textContent = "Ukladám...";
+
+    const rows = [];
+    for (const row of currentRows) {
+        const get = field => row.querySelector('[data-field="' + field + '"]').value.trim();
+        const count = get("pocet_osob");
+        const price = get("cena");
+        if ((count && (!Number.isInteger(Number(count)) || Number(count)<0)) ||
+            (price && (!Number.isFinite(Number(price)) || Number(price)<0))) {
+            status.textContent = "Skontroluj počet osôb a cenu.";
+            button.disabled = false;
+            return;
+        }
+        rows.push({
+            datum: row.dataset.date,
+            milan: get("milan") || null,
+            janci: get("janci") || null,
+            pali: get("pali") || null,
+            pocet_osob: count === "" ? null : Number(count),
+            cena: price === "" ? null : Number(price)
+        });
+    }
+
+    const {error} = await db.from("treningy").upsert(rows,{onConflict:"datum"});
+    status.textContent = error ? "Chyba ukladania: " + error.message :
+        "Údaje boli úspešne uložené.";
+    button.disabled = false;
+}
+
+db.auth.onAuthStateChange(() => {
+    setTimeout(() => refreshAuth(),0);
 });
 
+window.addEventListener("DOMContentLoaded", async () => {
+    showYears();
+    await refreshAuth();
+});
 </script>
-
 </body>
 </html>
