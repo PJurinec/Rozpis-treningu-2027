@@ -648,14 +648,32 @@ async function loadPaymentOverview() {
 
     const euro = value =>
         value.toFixed(2).replace(".", ",") + " €";
+    const { data: payments, error: paymentError } = await db
+        .from("uhrady")
+        .select("meno,uhradene")
+        .eq("rok", year)
+        .eq("mesiac", month + 1);
 
+    if (loadId !== paymentLoadId) return;
+
+    if (paymentError) {
+        box.textContent = "Chyba načítania úhrad: " + paymentError.message;
+        return;
+    }
+
+    const paymentMap = new Map(
+        (payments || []).map(payment => [
+            payment.meno,
+            payment.uhradene
+        ])
+    );
     const table = document.createElement("table");
     table.style.width = "100%";
 
     const head = document.createElement("thead");
     const headerRow = document.createElement("tr");
 
-    ["Meno", "Tréningy", "Na úhradu"].forEach(text => {
+   ["Meno", "Tréningy", "Na úhradu", "Stav"].forEach(text => {
         const th = document.createElement("th");
         th.textContent = text;
         headerRow.appendChild(th);
@@ -666,26 +684,48 @@ async function loadPaymentOverview() {
 
     const body = document.createElement("tbody");
 
-    people.forEach(person => {
-        const row = document.createElement("tr");
+   people.forEach(person => {
+    const row = document.createElement("tr");
 
-        [person.name, String(person.count), euro(person.sum)].forEach(text => {
-            const td = document.createElement("td");
-            td.textContent = text;
-            row.appendChild(td);
-        });
-
-        body.appendChild(row);
+    [person.name, String(person.count), euro(person.sum)].forEach(text => {
+        const td = document.createElement("td");
+        td.textContent = text;
+        row.appendChild(td);
     });
+
+    const paid = paymentMap.get(person.field) === true;
+
+    const statusCell = document.createElement("td");
+
+    const button = document.createElement("button");
+
+    button.textContent = paid ? "🟢 Uhradené" : "🔴 Neuhradené";
+
+    button.style.background = paid ? "#238C83" : "#A75D6A";
+    button.style.color = "white";
+    button.style.padding = "8px 4px";
+    button.style.fontSize = "11px";
+
+    button.disabled = !canEdit;
+
+    button.onclick = () =>
+        togglePayment(person.field, paid, year, month);
+
+    statusCell.appendChild(button);
+    row.appendChild(statusCell);
+
+    body.appendChild(row);
+});
 
     const totalRow = document.createElement("tr");
     totalRow.className = "total";
 
-    [
-        "SPOLU",
-        String(people.reduce((sum, person) => sum + person.count, 0)),
-        euro(people.reduce((sum, person) => sum + person.sum, 0))
-    ].forEach(text => {
+   [
+    "SPOLU",
+    String(people.reduce((sum, person) => sum + person.count, 0)),
+    euro(people.reduce((sum, person) => sum + person.sum, 0)),
+    ""
+].forEach(text => {
         const td = document.createElement("td");
         td.textContent = text;
         totalRow.appendChild(td);
@@ -695,6 +735,41 @@ async function loadPaymentOverview() {
     table.appendChild(body);
 
     box.replaceChildren(table);
+}
+    async function togglePayment(name, paid, year, month) {
+    if (!canEdit) {
+        alert("Nemáš oprávnenie meniť úhrady.");
+        return;
+    }
+
+    const newPaid = !paid;
+
+    const confirmed = confirm(
+        newPaid
+            ? "Naozaj chceš označiť platbu ako uhradenú?"
+            : "Naozaj chceš zrušiť označenie úhrady?"
+    );
+
+    if (!confirmed) return;
+
+    const box = document.getElementById("paymentOverview");
+
+    const { error } = await db.from("uhrady").upsert({
+        rok: year,
+        mesiac: month + 1,
+        meno: name,
+        uhradene: newPaid,
+        datum_uhrady: newPaid ? new Date().toISOString() : null
+    }, {
+        onConflict: "rok,mesiac,meno"
+    });
+
+    if (error) {
+        alert("Chyba pri ukladaní úhrady: " + error.message);
+        return;
+    }
+
+    await loadPaymentOverview();
 }
 async function login() {
     const email = document.getElementById("email").value.trim();
