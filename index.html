@@ -970,35 +970,67 @@ async function refreshAuth() {
 
 async function saveMonth() {
     if (!canEdit) return;
+
     const button = document.getElementById("saveButton");
-    button.disabled = true;
     const status = document.getElementById("dataStatus");
+
+    button.disabled = true;
     status.textContent = "Ukladám...";
 
-    const rows = [];
-    for (const row of currentRows) {
-        const get = field => row.querySelector('[data-field="' + field + '"]').value.trim();
-        const count = get("pocet_osob");
-        const price = get("cena");
-        if ((count && (!Number.isInteger(Number(count)) || Number(count)<0)) ||
-            (price && (!Number.isFinite(Number(price)) || Number(price)<0))) {
-            status.textContent = "Skontroluj počet osôb a cenu.";
-            button.disabled = false;
-            return;
+    try {
+        if (userRole === "admin") {
+
+            const rows = [];
+
+            for (const row of currentRows) {
+                const get = field =>
+                    row.querySelector('[data-field="' + field + '"]').value.trim();
+
+                rows.push({
+                    datum: row.dataset.date,
+                    milan: get("milan") || null,
+                    janci: get("janci") || null,
+                    pali: get("pali") || null,
+                    pocet_osob: Number(get("pocet_osob")) || 0,
+                    cena: Number(get("cena")) || 0
+                });
+            }
+
+            const { error } = await db.from("treningy")
+                .upsert(rows, { onConflict: "datum" });
+
+            if (error) throw error;
+
+        } else if (userRole === "user") {
+
+            if (!["milan", "janci", "pali"].includes(userName)) {
+                throw new Error("Neplatné meno používateľa.");
+            }
+
+            for (const row of currentRows) {
+                const input = row.querySelector(
+                    '[data-field="' + userName + '"]'
+                );
+
+                const { error } = await db.rpc("zapis_trening", {
+                    p_datum: row.dataset.date,
+                    p_hodnota: input.value.trim(),
+                    p_meno: userName
+                });
+
+                if (error) throw error;
+            }
+
+        } else {
+            throw new Error("Nemáš oprávnenie ukladať.");
         }
-        rows.push({
-            datum: row.dataset.date,
-            milan: get("milan") || null,
-            janci: get("janci") || null,
-            pali: get("pali") || null,
-            pocet_osob: count === "" ? null : Number(count),
-            cena: price === "" ? null : Number(price)
-        });
+
+        status.textContent = "Údaje boli úspešne uložené.";
+
+    } catch (error) {
+        status.textContent = "Chyba ukladania: " + error.message;
     }
 
-    const {error} = await db.from("treningy").upsert(rows,{onConflict:"datum"});
-    status.textContent = error ? "Chyba ukladania: " + error.message :
-        "Údaje boli úspešne uložené.";
     button.disabled = false;
 }
 
