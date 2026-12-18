@@ -1,15 +1,485 @@
-<!doctype html><html lang="sk"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123c69"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Tréning 2027"><link rel="manifest" href="./manifest.json"><title>Rozpis tréningu 2026 / 2027</title><style>
-:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#16324f;background:#f1f5f9}*{box-sizing:border-box}body{margin:0;min-height:100dvh}.app{max-width:900px;margin:auto;padding:clamp(12px,3vw,28px)}header{background:#123c69;color:white;border-radius:16px;padding:23px 15px;text-align:center;box-shadow:0 5px 16px #123c6925}h1{font-size:clamp(22px,4vw,32px);margin:0}header p{margin:8px 0 0;color:#dceaf7}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}.years{grid-template-columns:repeat(2,minmax(0,1fr));max-width:650px;margin:32px auto}.tile{border:1px solid #c1d4e5;border-radius:14px;min-height:96px;padding:14px 7px;color:#123c69;font-weight:750;font-size:clamp(14px,2.8vw,20px);background:#dceaf7;box-shadow:0 4px 9px #15365313;cursor:pointer}.tile:nth-child(6n+2){background:#d0e7f3}.tile:nth-child(6n+3){background:#dce8f6}.tile:focus-visible,.back:focus-visible{outline:3px solid #f4aa39;outline-offset:3px}.back{display:block;width:100%;margin:20px auto 0;max-width:550px;border:0;border-radius:12px;background:#123c69;color:#fff;padding:15px;font-size:16px;font-weight:700;cursor:pointer}.hint{text-align:center;color:#526a80;margin-top:22px}.tablewrap{overflow-x:auto;border-radius:12px;border:1px solid #c5d6e3;background:white;margin-top:20px}table{border-collapse:collapse;width:100%;min-width:620px;font-size:14px}th{background:#28628b;color:white;text-align:center;padding:12px 7px;white-space:nowrap}td{border:1px solid #d9e2f3;padding:10px 7px;text-align:center}tr.training td{background:#e2f0d9}tfoot td{background:#dceaf7;font-weight:700;color:#123c69}th:first-child,td:first-child{min-width:104px}section[hidden]{display:none!important}@media(max-width:480px){.grid{gap:9px}.tile{min-height:77px}.app{padding:12px}header{padding:18px 10px}.hint{font-size:13px}table{font-size:13px}}
-</style></head><body><main class="app"><header><h1 id="title">Rozpis tréningu</h1><p id="subtitle">Výber roka</p></header><section id="yearView"><div class="grid years"><button type="button" class="tile" data-year="2026">ROK 2026</button><button type="button" class="tile" data-year="2027">ROK 2027</button></div><p class="hint">Vyber rok, potom mesiac tréningu.</p></section><section id="monthView" hidden><div id="monthGrid" class="grid"></div><button type="button" class="back" id="backYears">SPÄŤ NA VÝBER ROKA</button></section><section id="tableView" hidden><div class="tablewrap"><table><thead><tr><th>Dátum</th><th>Deň</th><th>Milan</th><th>Janci</th><th>Pali</th><th>Počet osôb</th><th>Cena ( € / h )</th></tr></thead><tbody id="rows"></tbody><tfoot><tr><td>SPOLU</td><td></td><td></td><td></td><td></td><td id="peopleTotal">0</td><td id="priceTotal">0,00 €</td></tr></tfoot></table></div><button type="button" class="back" id="backMonths">SPÄŤ NA PREHĽAD</button></section></main><script>
-const DATA={"December 2026": [{"date": "01.12.2026", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "02.12.2026", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "03.12.2026", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "04.12.2026", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "05.12.2026", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "06.12.2026", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "07.12.2026", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "08.12.2026", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "09.12.2026", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "10.12.2026", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "11.12.2026", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "12.12.2026", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "13.12.2026", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "14.12.2026", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "15.12.2026", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "16.12.2026", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "17.12.2026", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "18.12.2026", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "19.12.2026", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "20.12.2026", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "21.12.2026", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "22.12.2026", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "23.12.2026", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "24.12.2026", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "25.12.2026", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "26.12.2026", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "27.12.2026", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "28.12.2026", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "29.12.2026", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "30.12.2026", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "31.12.2026", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}], "Január": [{"date": "01.01.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "02.01.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "03.01.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "04.01.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "05.01.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "06.01.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "07.01.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "08.01.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "09.01.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "10.01.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "11.01.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "12.01.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "13.01.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "14.01.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "15.01.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "16.01.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "17.01.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "18.01.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "19.01.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "20.01.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "21.01.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "22.01.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "23.01.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "24.01.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "25.01.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "26.01.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "27.01.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "28.01.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "29.01.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "30.01.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "31.01.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}], "Február": [{"date": "01.02.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "02.02.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "03.02.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "04.02.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "05.02.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "06.02.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "07.02.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "08.02.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "09.02.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "10.02.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "11.02.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "12.02.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "13.02.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "14.02.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "15.02.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "16.02.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "17.02.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "18.02.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "19.02.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "20.02.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "21.02.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "22.02.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "23.02.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "24.02.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "25.02.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "26.02.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "27.02.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "28.02.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}], "Marec": [{"date": "01.03.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "02.03.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "03.03.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "04.03.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "05.03.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "06.03.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "07.03.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "08.03.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "09.03.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "10.03.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "11.03.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "12.03.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "13.03.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "14.03.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "15.03.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "16.03.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "17.03.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "18.03.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "19.03.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "20.03.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "21.03.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "22.03.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "23.03.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "24.03.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "25.03.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "26.03.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "27.03.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "28.03.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "29.03.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "30.03.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "31.03.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}], "Apríl": [{"date": "01.04.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "02.04.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "03.04.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "04.04.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "05.04.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "06.04.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "07.04.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "08.04.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "09.04.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "10.04.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "11.04.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "12.04.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "13.04.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "14.04.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "15.04.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "16.04.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "17.04.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "18.04.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "19.04.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "20.04.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "21.04.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "22.04.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "23.04.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "24.04.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "25.04.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "26.04.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "27.04.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "28.04.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "29.04.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "30.04.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}], "Máj": [{"date": "01.05.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "02.05.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "03.05.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "04.05.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "05.05.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "06.05.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "07.05.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "08.05.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "09.05.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "10.05.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "11.05.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "12.05.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "13.05.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "14.05.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "15.05.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "16.05.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "17.05.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "18.05.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "19.05.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "20.05.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "21.05.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "22.05.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "23.05.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "24.05.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "25.05.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "26.05.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "27.05.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "28.05.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "29.05.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "30.05.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "31.05.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}], "Jún": [{"date": "01.06.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "02.06.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "03.06.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "04.06.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "05.06.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "06.06.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "07.06.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "08.06.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "09.06.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "10.06.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "11.06.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "12.06.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "13.06.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "14.06.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "15.06.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "16.06.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "17.06.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "18.06.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "19.06.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "20.06.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "21.06.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "22.06.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "23.06.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "24.06.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "25.06.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "26.06.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "27.06.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "28.06.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "29.06.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "30.06.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}], "Júl": [{"date": "01.07.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "02.07.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "03.07.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "04.07.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "05.07.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "06.07.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "07.07.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "08.07.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "09.07.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "10.07.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "11.07.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "12.07.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "13.07.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "14.07.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "15.07.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "16.07.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "17.07.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "18.07.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "19.07.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "20.07.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "21.07.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "22.07.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "23.07.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "24.07.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "25.07.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "26.07.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "27.07.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "28.07.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "29.07.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "30.07.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "31.07.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}], "August": [{"date": "01.08.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "02.08.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "03.08.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "04.08.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "05.08.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "06.08.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "07.08.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "08.08.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "09.08.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "10.08.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "11.08.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "12.08.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "13.08.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "14.08.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "15.08.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "16.08.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "17.08.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "18.08.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "19.08.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "20.08.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "21.08.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "22.08.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "23.08.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "24.08.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "25.08.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "26.08.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "27.08.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "28.08.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "29.08.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "30.08.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "31.08.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}], "September": [{"date": "01.09.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "02.09.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "03.09.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "04.09.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "05.09.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "06.09.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "07.09.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "08.09.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "09.09.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "10.09.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "11.09.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "12.09.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "13.09.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "14.09.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "15.09.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "16.09.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "17.09.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "18.09.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "19.09.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "20.09.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "21.09.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "22.09.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "23.09.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "24.09.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "25.09.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "26.09.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "27.09.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "28.09.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "29.09.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "30.09.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}], "Október": [{"date": "01.10.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "02.10.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "03.10.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "04.10.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "05.10.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "06.10.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "07.10.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "08.10.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "09.10.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "10.10.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "11.10.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "12.10.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "13.10.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "14.10.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "15.10.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "16.10.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "17.10.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "18.10.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "19.10.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "20.10.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "21.10.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "22.10.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "23.10.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "24.10.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "25.10.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "26.10.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "27.10.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "28.10.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "29.10.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "30.10.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "31.10.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}], "November": [{"date": "01.11.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "02.11.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "03.11.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "04.11.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "05.11.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "06.11.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "07.11.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "08.11.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "09.11.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "10.11.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "11.11.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "12.11.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "13.11.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "14.11.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "15.11.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "16.11.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "17.11.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "18.11.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "19.11.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "20.11.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "21.11.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "22.11.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "23.11.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "24.11.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "25.11.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "26.11.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "27.11.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "28.11.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "29.11.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "30.11.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}], "December": [{"date": "01.12.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "02.12.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "03.12.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "04.12.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "05.12.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "06.12.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "07.12.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "08.12.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "09.12.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "10.12.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "11.12.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "12.12.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "13.12.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "14.12.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "15.12.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "16.12.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "17.12.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "18.12.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "19.12.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "20.12.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "21.12.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "22.12.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "23.12.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "24.12.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "25.12.2027", "day": "So", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "26.12.2027", "day": "Ne", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "27.12.2027", "day": "Po", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "28.12.2027", "day": "Ut", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "29.12.2027", "day": "St", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "30.12.2027", "day": "Št", "milan": null, "janci": null, "pali": null, "people": null, "price": null}, {"date": "31.12.2027", "day": "Pi", "milan": null, "janci": null, "pali": null, "people": null, "price": null}]};
-const months=["Január", "Február", "Marec", "Apríl", "Máj", "Jún", "Júl", "August", "September", "Október", "November", "December"];
-const views={year:document.getElementById('yearView'),month:document.getElementById('monthView'),table:document.getElementById('tableView')};
-const title=document.getElementById('title'),sub=document.getElementById('subtitle');let selectedYear='2027';
-function show(view){Object.entries(views).forEach(([k,v])=>v.hidden=k!==view);window.scrollTo(0,0)}
-function years(){title.textContent='Rozpis tréningu';sub.textContent='Výber roka';show('year');history.replaceState(null,'','#vyber-roka')}
-function year(y){selectedYear=y;title.textContent='Rozpis tréningu | '+y;sub.textContent=y==='2026'?'December 2026':'Vyber mesiac';const grid=document.getElementById('monthGrid');grid.replaceChildren();const list=y==='2026'?['December 2026']:months;for(const m of list){const b=document.createElement('button');b.type='button';b.className='tile';b.textContent=m.toUpperCase();b.addEventListener('click',()=>month(m));grid.append(b)}show('month');history.replaceState(null,'','#rok-'+y)}
-function display(v){return v===null||v===undefined||v===''?'':String(v)}
-function num(v){return typeof v==='number'&&Number.isFinite(v)?v:0}
-function month(m){const rows=DATA[m]||[];title.textContent=m+(m==='December 2026'?'':' 2027');sub.textContent='Rozpis tréningov';const body=document.getElementById('rows');body.replaceChildren();let p=0,c=0;for(const r of rows){const tr=document.createElement('tr');if(r.day==='Po'||r.day==='St')tr.className='training';for(const k of ['date','day','milan','janci','pali','people','price']){const td=document.createElement('td');td.textContent=k==='price'&&typeof r[k]==='number'?r[k].toLocaleString('sk-SK',{minimumFractionDigits:2,maximumFractionDigits:2})+' €':display(r[k]);tr.append(td)}body.append(tr);p+=num(r.people);c+=num(r.price)}document.getElementById('peopleTotal').textContent=p.toLocaleString('sk-SK');document.getElementById('priceTotal').textContent=c.toLocaleString('sk-SK',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';show('table');history.replaceState(null,'','#'+encodeURIComponent(m))}
-document.querySelectorAll('[data-year]').forEach(b=>b.addEventListener('click',()=>year(b.dataset.year)));document.getElementById('backYears').addEventListener('click',years);document.getElementById('backMonths').addEventListener('click',()=>year(selectedYear));years();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#123c69">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style"
+content="default">
+
+<meta name="apple-mobile-web-app-title"
+content="Tréning 2027">
+
+<link rel="manifest"
+href="./manifest.webmanifest">
+
+<link rel="apple-touch-icon"
+sizes="180x180"
+href="./apple-touch-icon.png">
+
+<title>Rozpis tréningu 2026 / 2027</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 15px;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #123c69;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+}
+
+h1 {
+    background: #123c69;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    border-radius: 12px;
+    font-size: 25px;
+}
+
+h2 {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.year-buttons {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+button {
+    border: 1px solid #b7cddd;
+    background: #dceaf7;
+    color: #123c69;
+    padding: 20px 8px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    background: #b8d5ed;
+}
+
+.back {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    margin: 25px auto;
+    background: #123c69;
+    color: white;
+    padding: 16px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    background: white;
+    font-size: 14px;
+}
+
+th {
+    background: #28628b;
+    color: white;
+    padding: 12px 6px;
+    border: 1px solid #c1d4e5;
+}
+
+td {
+    padding: 10px 6px;
+    text-align: center;
+    border: 1px solid #d9e2f3;
+}
+
+.training {
+    background: #e2f0d9;
+}
+
+.total {
+    background: #dceaf7;
+    font-weight: bold;
+}
+
+.hidden {
+    display: none;
+}
+
+@media(max-width: 500px) {
+
+    body {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 21px;
+    }
+
+    .buttons {
+        gap: 8px;
+    }
+
+    button {
+        font-size: 14px;
+        padding: 17px 5px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 id="title">Rozpis tréningu</h1>
+
+<!-- VYBER ROKA -->
+
+<section id="yearPage">
+
+<h2>Výber roka</h2>
+
+<div class="buttons year-buttons">
+
+<button onclick="openYear(2026)">
+ROK 2026
+</button>
+
+<button onclick="openYear(2027)">
+ROK 2027
+</button>
+
+</div>
+
+</section>
+
+
+<!-- VYBER MESIACA -->
+
+<section id="monthPage" class="hidden">
+
+<h2 id="yearTitle"></h2>
+
+<div id="monthButtons" class="buttons"></div>
+
+<button class="back" onclick="showYears()">
+SPÄŤ NA VÝBER ROKA
+</button>
+
+</section>
+
+
+<!-- ROZPIS MESIACA -->
+
+<section id="schedulePage" class="hidden">
+
+<h2 id="monthTitle"></h2>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Dátum</th>
+<th>Deň</th>
+<th>Milan</th>
+<th>Janci</th>
+<th>Pali</th>
+<th>Počet osôb</th>
+<th>Cena ( € / h )</th>
+</tr>
+
+</thead>
+
+<tbody id="scheduleBody"></tbody>
+
+<tfoot>
+
+<tr class="total">
+<td>SPOLU</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td id="totalPeople">0</td>
+<td id="totalPrice">0,00 €</td>
+</tr>
+
+</tfoot>
+
+</table>
+
+</div>
+
+<button class="back" onclick="openYear(selectedYear)">
+SPÄŤ NA PREHĽAD
+</button>
+
+</section>
+
+</div>
+
+
+<script>
+
+const months = [
+    "Január",
+    "Február",
+    "Marec",
+    "Apríl",
+    "Máj",
+    "Jún",
+    "Júl",
+    "August",
+    "September",
+    "Október",
+    "November",
+    "December"
+];
+
+const days = [
+    "Ne",
+    "Po",
+    "Ut",
+    "St",
+    "Št",
+    "Pi",
+    "So"
+];
+
+let selectedYear = 2027;
+
+function hidePages() {
+
+    document.getElementById("yearPage")
+        .classList.add("hidden");
+
+    document.getElementById("monthPage")
+        .classList.add("hidden");
+
+    document.getElementById("schedulePage")
+        .classList.add("hidden");
+
+}
+
+function showYears() {
+
+    hidePages();
+
+    document.getElementById("yearPage")
+        .classList.remove("hidden");
+
+    document.getElementById("title")
+        .textContent = "Rozpis tréningu";
+
+    window.scrollTo(0, 0);
+
+}
+
+function openYear(year) {
+
+    selectedYear = year;
+
+    hidePages();
+
+    document.getElementById("monthPage")
+        .classList.remove("hidden");
+
+    document.getElementById("title")
+        .textContent = "Rozpis tréningu | " + year;
+
+    document.getElementById("yearTitle")
+        .textContent = "Vyber mesiac";
+
+    const container =
+        document.getElementById("monthButtons");
+
+    container.innerHTML = "";
+
+    if (year === 2026) {
+
+        createMonthButton(
+            container,
+            "December 2026",
+            11,
+            2026
+        );
+
+    } else {
+
+        months.forEach((month, index) => {
+
+            createMonthButton(
+                container,
+                month,
+                index,
+                2027
+            );
+
+        });
+
+    }
+
+    window.scrollTo(0, 0);
+
+}
+
+function createMonthButton(
+    container,
+    name,
+    monthIndex,
+    year
+) {
+
+    const button = document.createElement("button");
+
+    button.textContent = name.toUpperCase();
+
+    button.onclick = function() {
+
+        openMonth(monthIndex, year);
+
+    };
+
+    container.appendChild(button);
+
+}
+
+function openMonth(monthIndex, year) {
+
+    selectedYear = year;
+
+    hidePages();
+
+    document.getElementById("schedulePage")
+        .classList.remove("hidden");
+
+    const monthName = months[monthIndex];
+
+    document.getElementById("title")
+        .textContent = "Rozpis tréningu | " + year;
+
+    document.getElementById("monthTitle")
+        .textContent = monthName + " " + year;
+
+    const tbody =
+        document.getElementById("scheduleBody");
+
+    tbody.innerHTML = "";
+
+    const numberOfDays =
+        new Date(year, monthIndex + 1, 0).getDate();
+
+    let totalPeople = 0;
+    let totalPrice = 0;
+
+    for (let day = 1; day <= numberOfDays; day++) {
+
+        const date = new Date(
+            year,
+            monthIndex,
+            day
+        );
+
+        const dayIndex = date.getDay();
+
+        const dayName = days[dayIndex];
+
+        const formattedDate =
+            String(day).padStart(2, "0") + "." +
+            String(monthIndex + 1).padStart(2, "0") +
+            "." + year;
+
+        const row = document.createElement("tr");
+
+        if (dayIndex === 1 || dayIndex === 3) {
+
+            row.classList.add("training");
+
+        }
+
+        const values = [
+            formattedDate,
+            dayName,
+            "",
+            "",
+            "",
+            "",
+            ""
+        ];
+
+        values.forEach(value => {
+
+            const cell = document.createElement("td");
+
+            cell.textContent = value;
+
+            row.appendChild(cell);
+
+        });
+
+        tbody.appendChild(row);
+
+    }
+
+    document.getElementById("totalPeople")
+        .textContent = totalPeople;
+
+    document.getElementById("totalPrice")
+        .textContent =
+            totalPrice.toFixed(2).replace(".", ",") +
+            " €";
+
+    window.scrollTo(0, 0);
+
+}
+
+// Po otvorení vždy zobraz výber roka
+
+window.addEventListener("DOMContentLoaded", function() {
+
+    showYears();
+
+});
+
+</script>
+
+</body>
+</html>
