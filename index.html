@@ -451,29 +451,70 @@ body {
     ) !important;
 }
 
+/* FYZIO OBRAZOK S PLYNULYM PRECHODOM */
+
+body {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(
+        to bottom,
+        #e8f5fd,
+        #dceef9,
+        #c5e3f5
+    ) !important;
+}
+
+/* FYZIO OBRAZOK S PLYNULYM PRECHODOM */
+
+body {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(
+        to bottom,
+        #e8f5fd,
+        #dceef9,
+        #c5e3f5
+    ) !important;
+}
+/* FYZIO OBRAZOK S PLYNULYM PRECHODOM */
+
+body {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(
+        to bottom,
+        #e8f5fd,
+        #dceef9,
+        #c5e3f5
+    ) !important;
+}
+
 body::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
+    pointer-events: none;
 
     background-image: url("./fyzio-pozadie.png");
-    background-position: center bottom;
+    background-position: center top;
     background-repeat: no-repeat;
     background-size: 100% auto;
 
     -webkit-mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        black 35%,
-        black 100%
+        black 15%,
+        black 80%,
+        transparent 100%
     );
 
     mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        black 35%,
-        black 100%
+        black 15%,
+        black 80%,
+        transparent 100%
     );
 }
   </style>
