@@ -734,7 +734,48 @@ async function loadPaymentOverview() {
     body.appendChild(totalRow);
     table.appendChild(body);
 
-    box.replaceChildren(table);
+    const totalAmount = people.reduce(
+    (sum, person) => sum + person.sum, 0
+);
+
+const paidAmount = people.reduce(
+    (sum, person) =>
+        sum + (paymentMap.get(person.field) === true ? person.sum : 0),
+    0
+);
+
+const remainingAmount = totalAmount - paidAmount;
+
+const financeTable = document.createElement("table");
+financeTable.style.width = "100%";
+financeTable.style.marginTop = "20px";
+
+const financeRows = [
+    ["💶 Celkom na faktúru", euro(totalAmount)],
+    ["✅ Uhradené", euro(paidAmount)],
+    ["🔴 Zostáva uhradiť", euro(remainingAmount)]
+];
+
+financeRows.forEach(([label, value]) => {
+    const row = document.createElement("tr");
+
+    const labelCell = document.createElement("td");
+    labelCell.textContent = label;
+    labelCell.style.textAlign = "left";
+    labelCell.style.padding = "12px";
+
+    const valueCell = document.createElement("td");
+    valueCell.textContent = value;
+    valueCell.style.fontWeight = "bold";
+    valueCell.style.fontSize = "14px";
+
+    row.appendChild(labelCell);
+    row.appendChild(valueCell);
+
+    financeTable.appendChild(row);
+});
+
+box.replaceChildren(table, financeTable);
 }
     async function togglePayment(name, paid, year, month) {
     if (!canEdit) {
