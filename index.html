@@ -466,7 +466,11 @@ body {
 body::before {
     content: "";
     position: fixed;
-    inset: 0;
+    top: 160px;
+left: 0;
+right: 0;
+bottom: auto;
+height: calc(100dvh - 160px);
 
     background-image: url("./fyzio-pozadie.png");
     background-position: center center;
