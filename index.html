@@ -446,7 +446,14 @@ body::before {
     z-index: -1;
     pointer-events: none;
 } 
+/* POZADIE PRI OTOCENI MOBILU NA SIRKU */
 
+@media (orientation: landscape) {
+    body::before {
+        background-size: contain;
+        background-position: center center;
+    }
+}
   </style>
 </head>
 
