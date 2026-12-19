@@ -704,6 +704,17 @@ function makeInput(field,value) {
         input.type = "text";
     }
     if (["milan", "janci", "pali"].includes(field)) {
+
+    input.addEventListener("click", () => {
+
+        if (input.readOnly) return;
+
+        input.value = input.value.trim() === "" ? "x" : "";
+
+        updateTotals();
+        input.blur();
+    });
+
     input.addEventListener("input", updateTotals);
 }
     return input;
