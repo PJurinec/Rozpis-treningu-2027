@@ -465,17 +465,17 @@ body {
 
 body::before {
     content: "";
-    position: fixed;
+    position: absolute;
     top: 160px;
-left: 0;
-right: 0;
-bottom: auto;
-height: calc(100dvh - 160px);
+    left: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 832 / 1792;
 
     background-image: url("./fyzio-pozadie.png");
-    background-position: center center;
+    background-position: center top;
     background-repeat: no-repeat;
-    background-size: contain;
+    background-size: 100% 100%;
 
     z-index: -1;
     pointer-events: none;
