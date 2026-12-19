@@ -212,7 +212,7 @@ td input:focus {
 }
 #schedulePage thead th {
     position: sticky !important;
-    top: 0;
+    top: calc(env(safe-area-inset-top, 0px) + 10px) !important;
     z-index: 100;
     background-color: #28628b;
 }
