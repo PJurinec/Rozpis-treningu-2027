@@ -462,13 +462,48 @@ body::before {
     margin-top: calc(env(safe-area-inset-top, 0px) + 10px);
 }
     #yearPage {
-    transform: translateY(-50px);
+    transform: translateY(clamp(-50px, -4vh, -20px));
 }
     #userEmail {
     display: none !important;
 }
     #dataStatus {
     color: white !important;
+}
+    /* Evidencia treningov - responzivne upravy, vlozit na koniec <style> */
+:root { color-scheme: light; }
+html { min-height: 100%; background: #17618e; }
+body { min-width: 0; overflow-x: clip; }
+.container { width: 100%; min-width: 0; }
+#title { margin-top: calc(env(safe-area-inset-top, 0px) + 10px); }
+#userEmail { display: none !important; }
+#dataStatus { color: white !important; }
+#yearPage { transform: translateY(-50px); }
+.year-buttons { width: min(100%, 200px); }
+.buttons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.buttons button { min-width: 0; overflow-wrap: anywhere; }
+.table-container { width: 100%; overflow-x: auto; overflow-y: visible; -webkit-overflow-scrolling: touch; }
+#schedulePage .table-container table { min-width: 650px; }
+#schedulePage thead th { position: sticky; top: 0; }
+#paymentOverview { min-width: 0; overflow-x: auto; }
+#paymentOverview table { min-width: 390px; }
+#paymentOverview td, #paymentOverview th { overflow-wrap: anywhere; }
+#paymentOverview button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 500px) {
+  #yearPage { transform: translateY(-35px); }
+  #title { font-size: clamp(18px, 5vw, 23px); }
+  .buttons { gap: 8px; }
+  .month-button { font-size: 12px; padding: 12px 3px; }
+  #paymentOverview th, #paymentOverview td { font-size: 13px !important; padding: 8px 3px; }
+  #paymentOverview button { font-size: 12px !important; }
+}
+@media (max-height: 700px) {
+  #yearPage { transform: translateY(-20px); }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  #title { margin-top: calc(env(safe-area-inset-top, 0px) + 8px); }
+  #yearPage { transform: none; }
+  .year-buttons { margin-top: 12px; }
 }
   </style>
 </head>
