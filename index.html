@@ -718,13 +718,29 @@ function makeInput(field,value) {
 
     input.addEventListener("click", () => {
 
-        if (input.readOnly) return;
+    if (input.readOnly) return;
 
-        input.value = input.value.trim() === "" ? "x" : "";
+    if (input.value.trim() === "") {
 
-        updateTotals();
-        input.blur();
-    });
+        input.value = "x";
+
+    } else {
+
+        const potvrdene = confirm(
+            "Naozaj chceš odstrániť tento tréning?"
+        );
+
+        if (!potvrdene) {
+            input.blur();
+            return;
+        }
+
+        input.value = "";
+    }
+
+    updateTotals();
+    input.blur();
+});
 
     input.addEventListener("input", updateTotals);
 }
