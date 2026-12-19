@@ -349,8 +349,10 @@ thead th {
     /* VACSIE PISMO V MESACNOM A FINANCNOM PREHLADE */
 
 #monthlyOverview {
-    margin-top: 20px;
-    padding: 15px;
+    width: 96%;
+    margin: 20px auto 0;
+    padding: 8px;
+    border-radius: 10px;
 }
 
 #monthlyOverview h2 {
@@ -384,6 +386,8 @@ thead th {
 #paymentOverview table:last-child td {
     font-size: 17px !important;
     font-weight: bold;
+    padding: 4px 3px !important;
+    line-height: 1.2;
 }
     /* SIRKY STLPCOV MESACNEHO PREHLADU */
 
@@ -1412,7 +1416,7 @@ financeRows.forEach(([label, value]) => {
     const labelCell = document.createElement("td");
     labelCell.textContent = label;
     labelCell.style.textAlign = "left";
-    labelCell.style.padding = "12px";
+    labelCell.style.padding = "4px";
 
     const valueCell = document.createElement("td");
     valueCell.textContent = value;
