@@ -415,10 +415,10 @@ body {
     min-height: 100vh;
     min-height: 100dvh;
 
-    background-image: url("./fyzio-pozadie.png");
-    background-position: center center;
-    background-repeat: no-repeat;
-   background-size: contain;
+  background-image: url("./fyzio-pozadie.png");
+background-position: center top;
+background-repeat: no-repeat;
+background-size: 100% auto;
 }
   /* FINALNE FYZIO POZADIE */
 
@@ -451,42 +451,36 @@ body {
     ) !important;
 }
 
-/* FYZIO OBRAZOK S PLYNULYM PRECHODOM */
+/* FINALNE FYZIO POZADIE PRE MOBILY A PC */
 
 body {
     position: relative;
     isolation: isolate;
-    background: linear-gradient(
-    to bottom,
-    #8fc3e6 0%,
-    #6faed8 50%,
-    #4f95c5 100%
-) !important;
+    background: #dceef9 !important;
+    min-height: 100vh;
+    min-height: 100dvh;
 }
 
-/* FYZIO OBRAZOK S PLYNULYM PRECHODOM */
+/* CELY OBRAZOK BEZ OREZANIA */
 
-body {
-    position: relative;
-    isolation: isolate;
-background: linear-gradient(
-    to bottom,
-    #4f95c5 0%,
-    #2f78ad 50%,
-    #155a8a 100%
-) !important;
-}
-/* FYZIO OBRAZOK S PLYNULYM PRECHODOM */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 832 / 1792;
 
-body {
-    position: relative;
-    isolation: isolate;
-    background: linear-gradient(
-        to bottom,
-        #e8f5fd,
-        #dceef9,
-        #c5e3f5
-    ) !important;
+    background-image: url("./fyzio-pozadie.png");
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+
+    z-index: -1;
+    pointer-events: none;
+
+    -webkit-mask-image: none;
+    mask-image: none;
 }
 
 body::before {
