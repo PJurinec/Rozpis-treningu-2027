@@ -374,8 +374,10 @@ thead th {
 
 #paymentOverview button {
     font-size: 13px !important;
-    padding: 4px 4px !important;
+    padding: 2px 4px !important;
+    line-height: 1.1;
 }
+
 
 /* FINANCNY PREHLAD */
 
@@ -1351,7 +1353,7 @@ async function loadPaymentOverview() {
 
     button.style.background = paid ? "#238C83" : "#A75D6A";
     button.style.color = "white";
-    button.style.padding = "8px 4px";
+    button.style.padding = "2px 4px";
     button.style.fontSize = "11px";
 
     button.disabled = userRole !== "admin";
