@@ -5,7 +5,74 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#17618e">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta@media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 15mm;
+    }
+
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    body::before {
+        display: none !important;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    #monthlyOverview,
+    #monthlyOverview * {
+        visibility: visible;
+    }
+
+    #monthlyOverview {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background: white !important;
+    }
+
+    #monthlyOverview::before {
+        content: attr(data-print-title);
+        display: block;
+        font-size: 22px;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    #monthlyOverview h2,
+    #monthlyOverview label,
+    #paymentMonth,
+    #exportPdfButton {
+        display: none !important;
+    }
+
+    #paymentOverview table {
+        width: 100%;
+    }
+
+    #paymentOverview th,
+    #paymentOverview td {
+        font-size: 12px !important;
+        padding: 8px 4px !important;
+    }
+
+    #paymentOverview button {
+        font-size: 11px !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+} name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tréning 2027">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
@@ -524,7 +591,35 @@ body::before {
         print-color-adjust: exact;
     }
 }
-    
+  .month-button {
+    position: relative;
+}
+
+.payment-dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    margin-left: 7px;
+    vertical-align: middle;
+    border: 1px solid rgba(255,255,255,0.8);
+}
+
+.payment-dot.paid {
+    background: #22c55e;
+}
+
+.payment-dot.partial {
+    background: #f59e0b;
+}
+
+.payment-dot.unpaid {
+    background: #ef4444;
+}
+
+.payment-dot.empty {
+    background: #cbd5e1;
+}  
   </style>
 </head>
 
@@ -690,6 +785,7 @@ function openYear(year) {
         b.onclick = () => openMonth(i,year);
         box.appendChild(b);
     });
+        updateMonthPaymentDots(year);
         const paymentSelect = document.getElementById("paymentMonth");
 
     if (paymentSelect) {
@@ -707,7 +803,94 @@ function openYear(year) {
     }
     window.scrollTo(0,0);
 }
+async function updateMonthPaymentDots(year) {
+    const buttons = document.querySelectorAll("#monthButtons button");
 
+    const first = year + "-01-01";
+    const last = year + "-12-31";
+
+    const [trainingResult, paymentResult] = await Promise.all([
+        db.from("treningy")
+            .select("datum,milan,janci,pali")
+            .gte("datum", first)
+            .lte("datum", last),
+
+        db.from("uhrady")
+            .select("mesiac,meno,uhradene")
+            .eq("rok", year)
+    ]);
+
+    if (trainingResult.error || paymentResult.error) {
+        console.error(
+            "Chyba načítania stavov platieb:",
+            trainingResult.error || paymentResult.error
+        );
+        return;
+    }
+
+    // Ochrana pred zobrazením údajov z predchádzajúceho roka
+    if (selectedYear !== year) return;
+
+    const payments = paymentResult.data || [];
+    const trainings = trainingResult.data || [];
+
+    buttons.forEach(button => {
+        const monthClass = Array.from(button.classList)
+            .find(name => /^month-\d+$/.test(name));
+
+        if (!monthClass) return;
+
+        const month = Number(monthClass.split("-")[1]) + 1;
+
+        const activePeople = new Set();
+
+        trainings.forEach(record => {
+            if (Number(record.datum.slice(5, 7)) !== month) return;
+
+            ["milan", "janci", "pali"].forEach(name => {
+                if (
+                    record[name] !== null &&
+                    record[name] !== undefined &&
+                    String(record[name]).trim() !== ""
+                ) {
+                    activePeople.add(name);
+                }
+            });
+        });
+
+        const dot = document.createElement("span");
+        dot.className = "payment-dot";
+
+        if (activePeople.size === 0) {
+            dot.classList.add("empty");
+        } else {
+            let paidCount = 0;
+
+            activePeople.forEach(name => {
+                const payment = payments.find(p =>
+                    Number(p.mesiac) === month &&
+                    p.meno === name
+                );
+
+                if (payment?.uhradene === true) {
+                    paidCount++;
+                }
+            });
+
+            if (paidCount === activePeople.size) {
+                dot.classList.add("paid");
+            } else if (paidCount === 0) {
+                dot.classList.add("unpaid");
+            } else {
+                dot.classList.add("partial");
+            }
+        }
+
+        // Zabráni pridávaniu viacerých bodiek
+        button.querySelector(".payment-dot")?.remove();
+        button.appendChild(dot);
+    });
+}
 function formatDate(y,m,d) {
     return y + "-" + String(m+1).padStart(2,"0") + "-" +
         String(d).padStart(2,"0");
