@@ -456,6 +456,75 @@ body::before {
 #schedulePage tr.today td:last-child {
     border-right: 3px solid #f5b700;
 }
+@media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 15mm;
+    }
+
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    body::before {
+        display: none !important;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    #monthlyOverview,
+    #monthlyOverview * {
+        visibility: visible;
+    }
+
+    #monthlyOverview {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background: white !important;
+    }
+
+    #monthlyOverview::before {
+        content: attr(data-print-title);
+        display: block;
+        font-size: 22px;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    #monthlyOverview h2,
+    #monthlyOverview label,
+    #paymentMonth,
+    #exportPdfButton {
+        display: none !important;
+    }
+
+    #paymentOverview table {
+        width: 100%;
+    }
+
+    #paymentOverview th,
+    #paymentOverview td {
+        font-size: 12px !important;
+        padding: 8px 4px !important;
+    }
+
+    #paymentOverview button {
+        font-size: 11px !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+    
   </style>
 </head>
 
@@ -514,6 +583,12 @@ body::before {
     <div id="paymentOverview">
         Vyber mesiac pre zobrazenie platieb.
     </div>
+    <button
+    id="exportPdfButton"
+    class="back"
+    onclick="exportPaymentPDF()">
+    📄 EXPORTOVAŤ DO PDF
+</button>
 </div>
     <button class="back" onclick="showYears()">SPÄŤ NA VÝBER ROKA</button>
 </section>
@@ -1206,7 +1281,26 @@ window.addEventListener("DOMContentLoaded", async () => {
             .catch(error => console.error("PWA:", error));
     });
 }
+function exportPaymentPDF() {
+    const overview = document.getElementById("paymentOverview");
+    const monthSelect = document.getElementById("paymentMonth");
 
+    if (!overview.querySelector("table")) {
+        alert("Najprv počkaj na načítanie mesačného prehľadu.");
+        return;
+    }
+
+    const monthName = monthSelect.options[
+        monthSelect.selectedIndex
+    ].text;
+
+    overview.setAttribute(
+        "data-print-title",
+        "Evidencia tréningov - " + monthName + " " + selectedYear
+    );
+
+    window.print();
+}
 </script>
 </body>
 </html>
