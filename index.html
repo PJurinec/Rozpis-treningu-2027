@@ -603,12 +603,7 @@ body::before {
         <span id="userEmail"></span>
         <button onclick="logout()">Odhlásiť sa</button>
     </div>
-    <button
-    id="backupCsvButton"
-    class="back hidden"
-    onclick="backupToCSV()">
-    📥 ZÁLOHOVAŤ DO CSV
-</button>
+    
     <div id="authStatus" class="status" role="status"></div>
 </div>
 
@@ -1405,152 +1400,7 @@ box.replaceChildren(table, financeTable);
 
     await loadPaymentOverview();
 }
-    async function backupToCSV() {
-    const button = document.getElementById("backupCsvButton");
-
-    if (userRole !== "admin") {
-        alert("Zálohu môže vytvoriť iba administrátor.");
-        return;
-    }
-
-    button.disabled = true;
-    button.textContent = "Pripravujem zálohu...";
-
-    try {
-        const { data: { user }, error: authError } =
-            await db.auth.getUser();
-
-        if (authError || !user) {
-            throw new Error("Nie si prihlásený.");
-        }
-
-        const { data: permission, error: permissionError } =
-            await db.from("opravneni")
-                .select("rola")
-                .eq("user_id", user.id)
-                .maybeSingle();
-
-        if (permissionError || permission?.rola !== "admin") {
-            throw new Error("Nemáš oprávnenie na zálohovanie.");
-        }
-
-        async function loadAll(table, queryBuilder) {
-            const allRows = [];
-            const pageSize = 500;
-
-            for (let offset = 0; ; offset += pageSize) {
-                const { data, error } = await queryBuilder(
-                    db.from(table).select("*")
-                ).range(offset, offset + pageSize - 1);
-
-                if (error) throw error;
-
-                allRows.push(...(data || []));
-
-                if (!data || data.length < pageSize) break;
-            }
-
-            return allRows;
-        }
-
-        const trainings = await loadAll("treningy", query =>
-            query
-                .gte("datum", "2026-01-01")
-                .lte("datum", "2027-12-31")
-                .order("datum", { ascending: true })
-        );
-
-        const payments = await loadAll("uhrady", query =>
-            query
-                .gte("rok", 2026)
-                .lte("rok", 2027)
-                .order("rok", { ascending: true })
-                .order("mesiac", { ascending: true })
-                .order("meno", { ascending: true })
-        );
-
-        function csvValue(value) {
-            let text = value == null ? "" : String(value);
-
-            // Ochrana pred spustením vzorcov pri otvorení v Exceli
-            if (/^[\s]*[=+\-@]/.test(text)) {
-                text = "'" + text;
-            }
-
-            return '"' + text.replace(/"/g, '""') + '"';
-        }
-
-        function createCSV(headers, rows) {
-            return "\uFEFF" + [
-                headers.map(csvValue).join(";"),
-                ...rows.map(row => row.map(csvValue).join(";"))
-            ].join("\r\n");
-        }
-
-        const trainingCSV = createCSV(
-            [
-                "Dátum", "Milan", "Janci", "Pali",
-                "Počet osôb", "Cena"
-            ],
-            trainings.map(row => [
-                row.datum,
-                row.milan,
-                row.janci,
-                row.pali,
-                row.pocet_osob,
-                row.cena
-            ])
-        );
-
-        const paymentCSV = createCSV(
-            [
-                "Rok", "Mesiac", "Meno",
-                "Uhradené", "Dátum úhrady"
-            ],
-            payments.map(row => [
-                row.rok,
-                row.mesiac,
-                row.meno,
-                row.uhradene === true ? "Áno" : "Nie",
-                row.datum_uhrady
-            ])
-        );
-
-        function downloadCSV(filename, content) {
-            const blob = new Blob([content], {
-                type: "text/csv;charset=utf-8"
-            });
-
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement("a");
-
-            link.href = url;
-            link.download = filename;
-
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-
-            setTimeout(() => URL.revokeObjectURL(url), 10000);
-        }
-
-        downloadCSV("treningy_2026_2027.csv", trainingCSV);
-        downloadCSV("uhrady_2026_2027.csv", paymentCSV);
-
-        alert(
-            "Záloha bola pripravená.\n" +
-            "Tréningy: " + trainings.length + " záznamov.\n" +
-            "Úhrady: " + payments.length + " záznamov.\n\n" +
-            "Skontroluj, či sa stiahli oba CSV súbory."
-        );
-
-    } catch (error) {
-        alert("Chyba zálohovania: " + error.message);
-    } finally {
-        button.disabled = false;
-        button.textContent = "📥 ZÁLOHOVAŤ DO CSV";
-    }
-}
+    
 async function login() {
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
@@ -1617,11 +1467,7 @@ async function refreshAuth() {
 
     document.getElementById("saveButton")
         .classList.toggle("hidden", !canEdit);
-    const backupButton = document.getElementById("backupCsvButton");
-
-if (backupButton) {
-    backupButton.classList.toggle("hidden", userRole !== "admin");
-}
+   
     const roleInfo = document.getElementById("roleInfo");
 
 if (roleInfo) {
