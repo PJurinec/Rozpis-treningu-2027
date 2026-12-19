@@ -465,16 +465,13 @@ body {
 
 body::before {
     content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    aspect-ratio: 832 / 1792;
+    position: fixed;
+    inset: 0;
 
     background-image: url("./fyzio-pozadie.png");
-    background-position: center top;
+    background-position: center center;
     background-repeat: no-repeat;
-    background-size: 100% 100%;
+    background-size: contain;
 
     z-index: -1;
     pointer-events: none;
@@ -483,34 +480,6 @@ body::before {
     mask-image: none;
 }
 
-body::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-
-    background-image: url("./fyzio-pozadie.png");
-   background-position: center 120px;
-    background-repeat: no-repeat;
-    background-size: contain;
-
-    -webkit-mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        black 15%,
-        black 80%,
-        transparent 100%
-    );
-
-    mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        black 15%,
-        black 80%,
-        transparent 100%
-    );
-}
   </style>
 </head>
 
