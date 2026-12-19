@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<title>Rozpis tréningu 2026 / 2027</title>
+<title>Rozpis tréningov 2026 / 2027</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -459,7 +459,7 @@ body::before {
 
 <body>
 <div class="container">
-<h1 id="title">Rozpis tréningu</h1>
+<h1 id="title">Evidencia tréningov</h1>
 
 <div class="auth-box">
     <div id="loggedOut">
@@ -593,7 +593,7 @@ function showYears() {
     monthLoadId++;
     hidePages();
     document.getElementById("yearPage").classList.remove("hidden");
-    document.getElementById("title").textContent = "Rozpis tréningu";
+    document.getElementById("title").textContent = "Evidencia tréningov";
     window.scrollTo(0,0);
 }
 
@@ -602,7 +602,7 @@ function openYear(year) {
     selectedYear = year;
     hidePages();
     document.getElementById("monthPage").classList.remove("hidden");
-    document.getElementById("title").textContent = "Rozpis tréningu | " + year;
+    document.getElementById("title").textContent = "Evidencia tréningov | " + year;
     const box = document.getElementById("monthButtons");
     box.innerHTML = "";
     const indices = year === 2026 ? [11] : months.map((_,i) => i);
