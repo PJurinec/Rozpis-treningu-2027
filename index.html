@@ -652,6 +652,17 @@ body::before {
 <section id="monthPage" class="hidden">
     <h2 style="color: white;">Výber mesiaca</h2>
     <div id="monthButtons" class="buttons"></div>
+
+    <!-- ROČNÝ PREHĽAD PLATIEB -->
+    <div id="yearlyOverview" class="auth-box">
+        <h2>📊 Ročný prehľad platieb</h2>
+
+        <div id="yearlyPaymentOverview">
+            Načítavam ročný prehľad...
+        </div>
+    </div>
+
+   
 <div id="monthlyOverview" class="auth-box">
     <h2>📊 Mesačný prehľad platieb</h2>
 
@@ -786,6 +797,7 @@ function openYear(year) {
         box.appendChild(b);
     });
         updateMonthPaymentDots(year);
+    loadYearlyPaymentOverview(year);
         const paymentSelect = document.getElementById("paymentMonth");
 
     if (paymentSelect) {
@@ -890,6 +902,128 @@ async function updateMonthPaymentDots(year) {
         button.querySelector(".payment-dot")?.remove();
         button.appendChild(dot);
     });
+}
+    async function loadYearlyPaymentOverview(year) {
+    const box = document.getElementById("yearlyPaymentOverview");
+    if (!box) return;
+
+    box.textContent = "Načítavam ročný prehľad...";
+
+    const [trainingResult, paymentResult] = await Promise.all([
+        db.from("treningy")
+            .select("datum,milan,janci,pali")
+            .gte("datum", year + "-01-01")
+            .lte("datum", year + "-12-31"),
+
+        db.from("uhrady")
+            .select("mesiac,meno,uhradene")
+            .eq("rok", year)
+    ]);
+
+    if (selectedYear !== year) return;
+
+    if (trainingResult.error || paymentResult.error) {
+        box.textContent = "Nepodarilo sa načítať ročný prehľad.";
+        return;
+    }
+
+    const people = [
+        { field: "milan", name: "Milan", count: 0, sum: 0, paid: 0 },
+        { field: "janci", name: "Janci", count: 0, sum: 0, paid: 0 },
+        { field: "pali", name: "Pali", count: 0, sum: 0, paid: 0 }
+    ];
+
+    const monthlyAmounts = new Map();
+
+    (trainingResult.data || []).forEach(record => {
+        const present = people.filter(person =>
+            record[person.field] != null &&
+            String(record[person.field]).trim() !== ""
+        );
+
+        const price = present.length === 1 ? 25 :
+                      present.length === 2 ? 20 :
+                      present.length === 3 ? 15 : 0;
+
+        const month = Number(record.datum.slice(5, 7));
+
+        present.forEach(person => {
+            person.count++;
+            person.sum += price;
+
+            const key = month + ":" + person.field;
+            monthlyAmounts.set(
+                key,
+                (monthlyAmounts.get(key) || 0) + price
+            );
+        });
+    });
+
+    const paidKeys = new Set(
+        (paymentResult.data || [])
+            .filter(payment => payment.uhradene === true)
+            .map(payment => payment.mesiac + ":" + payment.meno)
+    );
+
+    monthlyAmounts.forEach((amount, key) => {
+        if (!paidKeys.has(key)) return;
+
+        const name = key.split(":")[1];
+        const person = people.find(p => p.field === name);
+
+        if (person) person.paid += amount;
+    });
+
+    const euro = value =>
+        value.toFixed(2).replace(".", ",") + " €";
+
+    const table = document.createElement("table");
+
+    const header = table.createTHead().insertRow();
+
+    ["Osoba", "Tréningy", "Na úhradu", "Uhradené", "Zostáva"]
+        .forEach(text => {
+            const th = document.createElement("th");
+            th.textContent = text;
+            header.appendChild(th);
+        });
+
+    const tbody = table.createTBody();
+
+    function addRow(values, total = false) {
+        const row = tbody.insertRow();
+
+        if (total) row.className = "total";
+
+        values.forEach(value => {
+            const cell = row.insertCell();
+            cell.textContent = value;
+        });
+    }
+
+    people.forEach(person => {
+        addRow([
+            person.name,
+            person.count,
+            euro(person.sum),
+            euro(person.paid),
+            euro(person.sum - person.paid)
+        ]);
+    });
+
+    const totalCount = people.reduce((s, p) => s + p.count, 0);
+    const totalSum = people.reduce((s, p) => s + p.sum, 0);
+    const totalPaid = people.reduce((s, p) => s + p.paid, 0);
+
+    addRow([
+        "SPOLU",
+        totalCount,
+        euro(totalSum),
+        euro(totalPaid),
+        euro(totalSum - totalPaid)
+    ], true);
+
+    box.replaceChildren(table);
 }
 function formatDate(y,m,d) {
     return y + "-" + String(m+1).padStart(2,"0") + "-" +
