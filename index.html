@@ -974,7 +974,31 @@ function makeInput(field,value) {
     }
     if (["milan", "janci", "pali"].includes(field)) {
 
-    
+    input.addEventListener("click", () => {
+
+    if (input.readOnly) return;
+
+    if (input.value.trim() === "") {
+
+        input.value = "x";
+
+    } else {
+
+        const potvrdene = confirm(
+            "Naozaj chceš odstrániť tento tréning?"
+        );
+
+        if (!potvrdene) {
+            input.blur();
+            return;
+        }
+
+        input.value = "";
+    }
+
+    updateTotals();
+    input.blur();
+});
 
     input.addEventListener("input", updateTotals);
 }
