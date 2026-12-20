@@ -585,6 +585,34 @@ body::before {
     font-size: 16px !important;
     padding: 4px 3px;
 }
+    #monthPage {
+    display: flex;
+    flex-direction: column;
+}
+
+#monthPage.hidden {
+    display: none;
+}
+
+#monthPage > h2 {
+    order: 1;
+}
+
+#monthButtons {
+    order: 2;
+}
+
+#monthlyOverview {
+    order: 3;
+}
+
+#yearlyOverview {
+    order: 4;
+}
+
+#monthPage > .back {
+    order: 5;
+}
   </style>
 </head>
 
